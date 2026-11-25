@@ -1,6 +1,6 @@
 # Sevak Avetisyan — Portfolio
 
-Personal portfolio of **Sevak Avetisyan, Senior Frontend Engineer** 6 years, most recently at Picsart, a 150M+ user creative platform).
+Personal portfolio of **Sevak Avetisyan, Senior Frontend & Full-Stack Engineer** 5+ years, most recently at Picsart, a 150M+ user creative platform).
 
 Besides presenting experience and projects, the site is itself a working showcase. It's a **Module Federation host** that loads a whiteboard micro-frontend at runtime, and it ships the **React client of a real-time group chat** backed by a NestJS + Socket.io API.
 

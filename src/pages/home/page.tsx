@@ -13,8 +13,8 @@ export default function Homepage() {
   return (
     <main className="portfolio-home">
       <Seo
-        title="Sevak Avetisyan — Senior Frontend Engineer · React, TypeScript, Micro-frontends"
-        description="Senior Frontend Engineer with 6 years building web apps at scale at Picsart (150M+ users). React, TypeScript, micro-frontends, plus full-stack NestJS and PostgreSQL."
+        title="Sevak Avetisyan — Senior Frontend & Full-Stack Engineer · React, TypeScript, NestJS"
+        description="Senior Frontend & Full-Stack Engineer with 5+ years building web apps at scale at Picsart (150M+ users). React, TypeScript, micro-frontends, NestJS and PostgreSQL."
       />
       <HeroSection />
       <IntroSection />

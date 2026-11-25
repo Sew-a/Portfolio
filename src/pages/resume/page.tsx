@@ -7,7 +7,7 @@ export default function Resume() {
     <div className="pages-spacing">
       <Seo
         title="Résumé — Sevak Avetisyan"
-        description="Senior Frontend Engineer résumé: 6 years with React, TypeScript and micro-frontends at Picsart. Open to remote roles in EMEA or worldwide."
+        description="Senior Frontend & Full-Stack Engineer résumé: 5+ years with React, TypeScript, micro-frontends and NestJS at Picsart. Open to remote roles in EMEA or worldwide."
       />
       <ResumePage />
     </div>

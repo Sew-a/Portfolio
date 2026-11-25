@@ -87,6 +87,6 @@ export const GAME_DEMO = {
 };
 
 export const DEMOS_SEO = {
-  title: "Demos — Sevak Avetisyan, Senior Frontend Engineer",
+  title: "Demos — Sevak Avetisyan, Senior Frontend & Full-Stack Engineer",
   description: "Live demos: a Konva whiteboard micro-frontend loaded at runtime via Module Federation, a real-time group chat, and The Trip, a browser action game.",
 };
