@@ -58,7 +58,7 @@ $base-font-size: 16px;
 // Body Small/Cap  | $fs-sm         | 14   | 0.875rem | text-sm   | Secondary/nav/buttons
 // Micro/Overline  | $fs-micro      | 12   | 0.75rem  | text-xs   | Tags, badges, legal
 // ─────────────────────────────────────────────────
-$fs-hero: clamp(3rem, 6.5vw, 5.5rem); // glitch hero title
+$fs-hero: clamp(3rem, 6.5vw, 5.5rem); // rotating hero title
 $fs-display: 3.5rem;   // 56px
 $fs-h1: 2.75rem;       // 44px
 $fs-h2: 2rem;          // 32px

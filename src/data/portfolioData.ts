@@ -1,6 +1,6 @@
 export const HERO_DATA = {
   name: "Sevak Avetisyan",
-  /** Hero titles that glitch in and out. Each entry is one title, one array item per line. */
+  /** Hero titles that rotate word by word. Each entry is one title, one array item per line. */
   titles: [
     ["Senior", "Frontend", "Engineer"],
     ["Full-Stack", "Engineer"],

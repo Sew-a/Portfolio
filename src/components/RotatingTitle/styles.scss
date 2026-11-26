@@ -1,0 +1,34 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+h1.rotating-title {
+  margin: 0;
+  // Reserve three lines so the layout does not jump between titles.
+  min-height: calc(3 * 0.95em);
+  font-family: $font-family-display;
+  font-size: $fs-hero;
+  font-weight: $fw-bold;
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--theme-text);
+
+  .rotating-title__set {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rotating-title__line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .rotating-title__word {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+
+    & + .rotating-title__word {
+      margin-left: 0.25em;
+    }
+  }
+}
