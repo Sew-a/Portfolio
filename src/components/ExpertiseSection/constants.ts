@@ -18,7 +18,7 @@ export const EXPERTISE_DATA: ExpertiseItem[] = [
       "Built a ~15-component library (incl. a File System) saving 20 hours per sprint",
       "Built a real-time group chat: React client + NestJS / Socket.io backend with JWT auth, PostgreSQL and Prisma"
     ],
-    skills: ["React", "TypeScript", "Next.js", "NestJS", "Socket.io", "PostgreSQL", "Prisma", "GraphQL", "Redux", "Webpack", "Jest", "Storybook"]
+    skills: ["React", "TypeScript", "Next.js", "PostgreSQL", "Prisma", "GraphQL", "Redux", "Storybook"]
   },
   {
     icon: Gamepad2,
@@ -41,6 +41,6 @@ export const EXPERTISE_DATA: ExpertiseItem[] = [
               "Implemented 9 prompt techniques from zero-shot to Reflexion with copyable examples",
       "Showcased 5 open-source AI tools including n8n, Ollama, and Whisper for self-hosted AI infrastructure"
     ],
-    skills: ["Prompt Engineering", "AI Agents", "LLM Workflows", "Open Source AI"]
+    skills: ["Agentic Engineering", "AI Agents", "Prompt Engineering", "LLM Workflows", "Automation", "Open Source AI"]
   }
 ];

@@ -7,7 +7,7 @@ const project = PROJECTS.find((p) => p.slug === "ai-agents");
 
 export default function AiAgents() {
   return (
-    <div className="pages-spacing">
+    <div>
       <Seo
         title="AI Agents & Prompt Engineering Hub — Sevak Avetisyan"
         description="Case study of an AI knowledge platform — Next.js 16, React Compiler, Cloudflare, 24-prompt library, agent workflows."

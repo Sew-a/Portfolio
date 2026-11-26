@@ -7,7 +7,7 @@ const project = PROJECTS.find((p) => p.slug === "micro-canvas");
 
 export default function MicroCanvas() {
   return (
-    <div className="pages-spacing">
+    <div>
       <Seo
         title="Micro Canvas — Sevak Avetisyan"
         description="Case study of a Miro-like whiteboard micro-frontend — React, Konva, Zustand, loaded at runtime via Module Federation."

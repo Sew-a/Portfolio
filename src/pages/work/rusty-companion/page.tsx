@@ -22,7 +22,7 @@ export default function RustyCompanion() {
   const stage = useRustyStage();
 
   return (
-    <div className="pages-spacing">
+    <div>
       <Seo title={RUSTY_SEO.title} description={RUSTY_SEO.description} />
       {project ? (
         <div className="rusty-page" style={{ "--project-accent": project.accent } as CSSProperties}>

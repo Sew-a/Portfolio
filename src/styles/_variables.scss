@@ -82,3 +82,5 @@ $desktop: 1024px;
 
 // ─── 5. Layout ───────────────────────────────────
 $max-width: 1200px;
+// Side padding of page content on phones/tablets. Every page uses this so edges line up.
+$gutter-mobile: 1.5rem;

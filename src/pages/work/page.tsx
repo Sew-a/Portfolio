@@ -7,7 +7,7 @@ import "@/src/styles/sections.scss";
 
 export default function Work() {
   return (
-    <div className="pages-spacing">
+    <div>
       <Seo
         title="Work — Sevak Avetisyan, Senior Frontend & Full-Stack Engineer"
         description="Case studies by Sevak Avetisyan: a Module Federation whiteboard, a real-time NestJS + Socket.io group chat, an AI agents platform, The Trip, a browser action game, and Rusty, an open-source desktop robot for Claude Code."

@@ -4,7 +4,7 @@
 .featured-grid {
   @include section-padding;
   position: relative;
-  max-width: 1400px;
+  max-width: 1160px;
   width: 100%;
   margin: 0 auto;
 
@@ -22,15 +22,17 @@
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
 
     @media (max-width: $desktop) {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @media (max-width: $tablet) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 460px;
+      margin: 0 auto;
     }
   }
 
@@ -54,7 +56,12 @@
   border: 1px solid $border-color;
   background: $bg-secondary;
   border-radius: $border-radius-lg;
-  padding: 0.75rem 0.75rem 1.1rem;
+  padding: 0.6rem 0.6rem 0.9rem;
+
+  // Shorter preview than the Work page windows (.window is shared by both stylesheets).
+  .window__body {
+    aspect-ratio: 16 / 9;
+  }
   transition: border-color 0.2s ease, background 0.2s ease,
     transform 0.2s ease;
 
@@ -78,7 +85,7 @@
   }
 
   &__caption {
-    padding: 0.7rem 0.1rem 0;
+    padding: 0.6rem 0.1rem 0;
 
     h3 {
       font-size: $fs-h3;
@@ -129,11 +136,10 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.15s;
+    transition: opacity 0.15s;
 
     &:hover {
-      border-color: var(--project-accent);
+      opacity: 0.75;
     }
   }
 }

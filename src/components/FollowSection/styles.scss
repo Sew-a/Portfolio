@@ -14,9 +14,9 @@
     align-items: center;
     pointer-events: none;
 
+    // On phones the rail would sit over the content's right edge; the footer has the same links.
     @media (max-width: $tablet) {
-        width: 28px;
-        right: 0px;
+        display: none;
     }
 
     &__inner {

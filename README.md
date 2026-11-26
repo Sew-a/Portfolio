@@ -1,6 +1,6 @@
 # Sevak Avetisyan — Portfolio
 
-Personal portfolio of **Sevak Avetisyan, Senior Frontend & Full-Stack Engineer** 5+ years, most recently at Picsart, a 150M+ user creative platform).
+Personal portfolio of **Sevak Avetisyan, Senior Frontend Engineer** (5+ years, now at Wirestock, previously Picsart, a 150M+ user creative platform).
 
 Besides presenting experience and projects, the site is itself a working showcase. It's a **Module Federation host** that loads a whiteboard micro-frontend at runtime, and it ships the **React client of a real-time group chat** backed by a NestJS + Socket.io API.
 
@@ -12,14 +12,14 @@ Besides presenting experience and projects, the site is itself a working showcas
 
 | Route | Page | What it shows |
 | --- | --- | --- |
-| `/` | Home | Hero with a glitch-cycling title and Experience / Demos buttons, an intro paragraph, featured work grid, experience timeline, approach, and the "Technologies I work with" grid. The fixed rail of contact icons on the right opens a panel with email, LinkedIn and GitHub on hover |
+| `/` | Home | Hero with a glitch-cycling title and Experience / Demos buttons, an intro paragraph, featured work grid, experience timeline, approach, and the "Technologies I work with" grid. The fixed rail of contact icons on the right opens a panel with email, LinkedIn and GitHub on hover (hidden on phones, where the footer has the same links) |
 | `/work` | Work | Case-study cards, expertise cards (Full-stack, Game Dev, AI), testimonials |
 | `/work/micro-canvas` | Case study | Micro Canvas: Miro-like whiteboard shipped as a Module Federation remote |
 | `/work/chat-app` | Case study | Real-time Group Chat: React client + NestJS / Socket.io / PostgreSQL backend |
 | `/work/ai-agents` | Case study | AI Agents & Prompt Engineering Hub (Next.js 16 on Cloudflare Workers) |
 | `/work/the-trip` | Case study | The Trip: solo-built top-down neon action game (TypeScript + Canvas 2D, Blender art), demo of an upcoming Unity / C# indie game |
 | `/work/rusty-companion` | Case study | Rusty Companion: free, open-source desktop robot for Claude Code. Custom page with a live 3D Rusty you can make act out every mood, an event → reaction table, mood sheets and copyable install steps |
-| `/demos` | Demos | Opens the live **Canvas miniapp** (loaded at runtime) and links to the chat demo and the game |
+| `/demos` | Demos | Compact grid of three demo cards (The Trip, Group Chat, Canvas miniapp). Game and chat link to their pages; the canvas card opens the live **Canvas miniapp** (loaded at runtime) in place |
 | `/chat` | Chat lobby | Sign in, list your groups, create a group or join one with an invite code |
 | `/chat/:groupId` | Chat room | Sidebar with all your groups, live messages, history, copyable invite code |
 | `/game` | Game | **The Trip**: a top-down neon action game in Canvas 2D (house party → corridors and a boss → a dark maze → home). Keyboard and mouse only; small screens get a notice instead |

@@ -95,7 +95,7 @@
 
 @media (max-width: 640px) {
     .testimonials-section {
-        padding: 30px 2px;
+        padding: 30px $gutter-mobile;
 
         .testimonial-card {
             padding: 20px;

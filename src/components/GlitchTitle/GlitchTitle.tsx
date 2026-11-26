@@ -35,8 +35,18 @@ export default function GlitchTitle({ titles, holdMs = 3600, className = "" }: G
   const total = countChars(lines);
 
   useEffect(() => {
+    if (titles.length < 2) return;
+
+    // Reduced motion (e.g. Windows "Animation effects" off): still rotate the
+    // titles, but swap them instantly instead of glitching.
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion || titles.length < 2) return;
+    if (reduceMotion) {
+      const timer = window.setTimeout(
+        () => setIndex((current) => (current + 1) % titles.length),
+        holdMs,
+      );
+      return () => window.clearTimeout(timer);
+    }
 
     if (phase === "idle") {
       const timer = window.setTimeout(() => setPhase("out"), holdMs);

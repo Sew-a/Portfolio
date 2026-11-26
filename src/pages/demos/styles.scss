@@ -4,200 +4,198 @@
 .demos-page {
   min-height: 80vh;
 
-  &__banner {
-    position: relative;
-    overflow: hidden;
-    padding: 8rem 0 8rem;
-    background-color: $bg-primary;
-    margin-top: 2rem;
+  &__list,
+  &__miniapp {
+    @include section-padding;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-top: 6.5rem;
 
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 24px 24px;
-      z-index: 0;
-      animation: contact-dot-drift 30s linear infinite;
+    @media (max-width: $tablet) {
+      padding-top: 5.5rem;
     }
   }
 
-  &__banner-wrap {
-    @include content-wrapper;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-
-    @media (max-width: $desktop) {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2.5rem;
-    }
-  }
-
-  &__banner-copy {
-    flex: 1;
-    min-width: 0;
+  &__head {
+    margin-bottom: 2rem;
   }
 
   &__label {
     @include section-label-style;
   }
 
-  &__title {
-    font-size: clamp($fs-h1, 7vw, $fs-h1);
+  // Doubled class beats the global `.main-theme-wrapper h1` accent colour.
+  &__title#{&}__title {
+    font-size: $fs-h1;
     font-weight: $fw-bold;
-    line-height: 1;
-    color: $text-primary;
-    letter-spacing: 0.02em;
+    line-height: 1.05;
+    color: var(--theme-text);
     margin: 0;
   }
 
   &__dot {
-    color: $accent-main;
+    color: var(--theme-accent);
   }
 
   &__lead {
-    color: $text-secondary;
+    margin-top: 0.6rem;
+    color: var(--theme-text-secondary);
     font-size: $fs-body;
-    margin-top: 0.9rem;
-    max-width: 520px;
-    line-height: 1.7;
+    line-height: 1.6;
   }
 
-  &__tech {
-    margin-top: 1.75rem;
-  }
-
-  &__tech-label {
-    display: inline-block;
-    color: $text-muted;
-    font-size: $fs-micro;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-    font-weight: $fw-medium;
-  }
-
-  &__tech-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  &__tech-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid $border-color;
-    border-radius: $border-radius-md;
-    background: $bg-tag;
-    color: $text-dim;
-    font-family: $font-family-mono;
-    font-size: $fs-micro;
-    letter-spacing: 0.04em;
-  }
-
-  &__open {
-    @include btn-primary;
-    margin-top: 1.75rem;
-    padding: 12px 22px;
-    letter-spacing: 0.1em;
-
-    &--link {
-      display: inline-block;
-      text-decoration: none;
-    }
-  }
-
-  &__banner--chat {
-    padding-top: 2rem;
-  }
-
-  &__shot {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  &__canvas-art {
-    flex-shrink: 0;
-    width: 420px;
-    max-width: 100%;
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
 
     @media (max-width: $desktop) {
-      width: 100%;
-      max-width: 640px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: $tablet) {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 460px;
       margin: 0 auto;
     }
   }
 
-  &__miniapp {
-    @include section-padding;
-    padding-top: 2rem;
+  &__back {
+    @include btn-ghost;
+    margin-bottom: 1rem;
   }
 }
 
-// ─── CSS-drawn canvas mock ────────────────────────
-.canvas-art {
+// ─── Demo card ────────────────────────────────────
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+  background: var(--theme-card-bg);
+  border: 1px solid var(--theme-card-border);
+  border-radius: $border-radius-lg;
+  @include card-hover-glow;
+
   &__window {
-    border: 1px solid $border-color;
-    border-radius: $border-radius-lg;
+    border: 1px solid var(--theme-card-border);
+    border-radius: $border-radius-md;
     overflow: hidden;
-    background: $bg-dark;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    background: var(--theme-bg);
   }
 
   &__bar {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 12px;
-    background: rgba($bg-dark, 0.9);
-    border-bottom: 1px solid $border-color;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--theme-card-border);
   }
 
   &__dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
 
-    &--red {
-      background: #ff5f57;
-    }
+    &--red { background: #ff5f57; }
+    &--yellow { background: #febc2e; }
+    &--green { background: #28c840; }
+  }
 
-    &--yellow {
-      background: #febc2e;
-    }
+  &__bar-title {
+    margin-left: 6px;
+    color: var(--theme-text-muted);
+    font-family: $font-family-mono;
+    font-size: $fs-micro;
+  }
 
-    &--green {
-      background: #28c840;
+  &__preview {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
     }
   }
 
-  &__title {
-    margin-left: 6px;
-    color: $text-muted;
-    font-family: $font-family-mono;
-    font-size: $fs-micro;
-    letter-spacing: 0.03em;
+  &:hover &__preview img {
+    transform: scale(1.03);
   }
 
   &__body {
-    position: relative;
+    flex: 1;
     display: flex;
-    height: 300px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.9rem 0.4rem 0.4rem;
+  }
 
-    @media (max-width: $desktop) {
-      height: 260px;
+  &__label {
+    color: var(--theme-accent);
+    font-size: $fs-micro;
+    font-weight: $fw-semibold;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  // Doubled class beats the global `.main-theme-wrapper h2` accent colour.
+  &__title#{&}__title {
+    margin: 0.3rem 0 0;
+    font-size: $fs-h4;
+    font-weight: $fw-bold;
+    color: var(--theme-text);
+  }
+
+  &__summary {
+    margin-top: 0.45rem;
+    color: var(--theme-text-secondary);
+    font-size: $fs-sm;
+    line-height: 1.6;
+  }
+
+  &__tech {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    li {
+      font-family: $font-family-mono;
+      font-size: $fs-micro;
+      color: var(--theme-text-secondary);
+      border: 1px solid var(--theme-card-border);
+      border-radius: $border-radius-sm;
+      padding: 0.12rem 0.45rem;
     }
   }
 
+  &__note {
+    margin: 0.8rem 0 1rem;
+    color: var(--theme-text-muted);
+    font-size: $fs-micro;
+    line-height: 1.5;
+  }
+
+  // Pushes the button to the bottom so all three cards line up.
+  &__open {
+    @include btn-primary;
+    margin-top: auto;
+    line-height: inherit; // <button> and <a> render at the same height
+  }
+}
+
+// ─── CSS-drawn canvas mock ────────────────────────
+.canvas-art {
+  display: flex;
+  height: 100%;
+
   &__toolbar {
-    width: 52px;
+    width: 40px;
     border-right: 1px solid $border-color;
     background: $bg-secondary;
     position: relative;
@@ -213,16 +211,16 @@
     }
 
     &::before {
-      top: 14px;
-      width: 20px;
-      height: 20px;
+      top: 12px;
+      width: 18px;
+      height: 18px;
       border: 1px solid $accent-dark;
       background: $accent-subtle;
     }
 
     &::after {
-      bottom: 14px;
-      width: 18px;
+      bottom: 12px;
+      width: 16px;
       height: 4px;
     }
   }
@@ -240,28 +238,28 @@
     position: absolute;
 
     &--circle {
-      width: 52px;
-      height: 52px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 2px solid rgba(0, 240, 255, 0.6);
-      top: 26%;
-      left: 22%;
+      top: 22%;
+      left: 20%;
       box-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
     }
 
     &--square {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: $border-radius-sm;
       border: 2px solid rgba(168, 85, 247, 0.65);
-      top: 30%;
-      right: 24%;
+      top: 28%;
+      right: 22%;
       box-shadow: 0 0 24px rgba(168, 85, 247, 0.25);
     }
 
     &--line {
       height: 2px;
-      width: 120px;
+      width: 45%;
       background: linear-gradient(90deg, $accent-main, #a855f7);
       bottom: 22%;
       left: 18%;
@@ -272,7 +270,7 @@
   }
 
   &__panel {
-    width: 84px;
+    width: 64px;
     border-left: 1px solid $border-color;
     background: $bg-secondary;
     position: relative;
@@ -280,10 +278,10 @@
     &::before {
       content: "";
       position: absolute;
-      top: 14px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      width: 50px;
+      width: 40px;
       height: 8px;
       border-radius: $border-radius-sm;
       background: $bg-tag;
@@ -374,14 +372,5 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes contact-dot-drift {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 500px 500px;
   }
 }

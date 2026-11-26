@@ -4,10 +4,10 @@ import "@/src/styles/sections.scss";
 
 export default function Resume() {
   return (
-    <div className="pages-spacing">
+    <div>
       <Seo
         title="Résumé — Sevak Avetisyan"
-        description="Senior Frontend & Full-Stack Engineer résumé: 5+ years with React, TypeScript, micro-frontends and NestJS at Picsart. Open to remote roles in EMEA or worldwide."
+        description="Résumé of Sevak Avetisyan, Senior Front-End Developer at Wirestock: 5+ years with React, TypeScript and micro-frontends, most of them at Picsart. Open to remote roles in EMEA or worldwide."
       />
       <ResumePage />
     </div>

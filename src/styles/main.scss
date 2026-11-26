@@ -507,26 +507,11 @@ html {
     background-color: rgba(0, 0, 0, 0.6);
   }
 
-  .demos-page__banner {
-    background-color: var(--theme-bg-secondary);
-    border-bottom-color: var(--theme-card-border);
-
-    &::before {
-      background-image: radial-gradient(circle, rgba(24, 24, 27, 0.05) 1px, transparent 1px);
-    }
+  .demo-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   }
 
-  .demos-page__title { color: #18181b; }
-  .demos-page__lead { color: var(--theme-text-secondary); }
-  .demos-page__tech-label { color: var(--theme-text-muted); }
-
-  .demos-page__tech-tag {
-    background: var(--theme-card-bg);
-    border-color: var(--theme-card-border);
-    color: var(--theme-text-secondary);
-  }
-
-  .demos-page__open {
+  .demo-card__open {
     background-color: var(--theme-accent);
     color: #ffffff;
     border-color: var(--theme-accent);
@@ -537,14 +522,12 @@ html {
     }
   }
 
-  .canvas-art__window,
   .canvas-miniapp {
     background: var(--theme-card-bg);
     border-color: var(--theme-card-border);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
   }
 
-  .canvas-art__bar,
   .canvas-art__toolbar,
   .canvas-art__panel,
   .canvas-miniapp__bar {
@@ -569,7 +552,6 @@ html {
     border-color: var(--theme-card-border);
   }
 
-  .canvas-art__title,
   .canvas-miniapp__title {
     color: var(--theme-text-muted);
   }

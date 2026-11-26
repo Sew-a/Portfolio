@@ -16,46 +16,33 @@ export const FEDERATION_OPTIONS = {
   ],
 };
 
-export const CANVAS_TECHNOLOGIES = [
-  "React",
-  "TypeScript",
-  "Vite",
-  "Module Federation",
-  "Konva.js",
-];
-
-export const CANVAS_MINIAPP = {
-  barTitle: "// Canvas Miniapp",
-  loading: "Loading miniapp...",
-  errorTitle: "Failed to load miniapp",
+export const DEMOS_HEADER = {
+  label: "// Live demos",
+  title: "Demos",
+  lead: "Three projects you can try right now, in the browser.",
 };
 
-export const DEMOS_INTRO = {
-  label: "// Demo projects",
-  title: "Canvas Miniapp",
-  leadOne:
-    "Draw shapes and text on an infinite canvas rendered with Konva.js — shipped as a separate micro frontend and pulled in at runtime via Webpack Module Federation, so it builds, deploys, and scales independently from the host app.",
-  leadTwo: "It's still development in progress, but you can try it out.",
-  techLabel: "Technologies",
-  openLabel: "Open Canvas Miniapp",
+export const GAME_DEMO = {
+  label: "Game",
+  title: "The Trip",
+  summary:
+    "A top-down neon action game I built solo: custom TypeScript engine on Canvas 2D, Blender characters and a soundtrack synthesized live in the browser.",
+  note: "Demo of an upcoming Unity game. Keyboard and mouse; mature themes.",
+  tech: ["TypeScript", "Canvas 2D", "Web Audio", "Blender"],
+  openLabel: "Play The Trip",
+  barTitle: "the-trip.game",
+  image:
+    "https://res.cloudinary.com/dlggumsot/image/upload/v1794400870/Screenshot_2026-11-11_163622_sm9ste.webp",
+  imageAlt: "The Trip: neon top-down view of the house party with the player and the crew",
 };
-
-export const CHAT_TECHNOLOGIES = [
-  "React",
-  "TypeScript",
-  "NestJS",
-  "Socket.io",
-  "PostgreSQL",
-  "Prisma",
-];
 
 export const CHAT_DEMO = {
-  label: "// Full-stack demo",
+  label: "Full-stack",
   title: "Group Chat",
-  leadOne:
-    "Real-time group chat with a React client and a NestJS backend. Sign up, create a group to get an invite code or join one, and messages reach everyone in the room instantly over Socket.io.",
-  leadTwo: "Sign in and start a conversation. Share the invite code to bring someone in.",
-  techLabel: "Technologies",
+  summary:
+    "Real-time group chat with a React client and a NestJS backend. Create a group, share the invite code, and messages arrive instantly over Socket.io.",
+  note: "Sign up to start a conversation.",
+  tech: ["React", "NestJS", "Socket.io", "PostgreSQL"],
   openLabel: "Open Chat",
   barTitle: "chat.app",
   image:
@@ -63,27 +50,22 @@ export const CHAT_DEMO = {
   imageAlt: "Group chat room with messages and an invite code",
 };
 
-export const GAME_TECHNOLOGIES = [
-  "TypeScript",
-  "Canvas 2D",
-  "Web Audio API",
-  "Blender",
-  "Claude",
-];
+export const CANVAS_DEMO = {
+  label: "Micro-frontend",
+  title: "Canvas Miniapp",
+  summary:
+    "Draw shapes and text on an infinite Konva.js canvas, shipped as a separate app and loaded into this site at runtime with Module Federation.",
+  note: "Work in progress.",
+  tech: ["React", "Konva.js", "Module Federation", "Vite"],
+  openLabel: "Open Canvas",
+  barTitle: "canvas.miniapp",
+};
 
-export const GAME_DEMO = {
-  label: "// Game demo",
-  title: "The Trip",
-  leadOne:
-    "A top-down neon action game I built on my own: a house party that turns into a trip through shadow corridors, a three-phase boss and a maze generated every run, ending quietly back home. Custom TypeScript engine on Canvas 2D, low-poly characters made in Blender, and a soundtrack synthesized live in the browser. Built with Claude as an AI pair programmer.",
-  leadTwo:
-    "This is a demo version. The full indie game is in development in Unity and C#. Needs a keyboard and mouse; contains mature themes.",
-  techLabel: "Technologies",
-  openLabel: "Play The Trip",
-  barTitle: "the-trip.game",
-  image:
-    "https://res.cloudinary.com/dlggumsot/image/upload/v1794400870/Screenshot_2026-11-11_163622_sm9ste.webp",
-  imageAlt: "The Trip: neon top-down view of the house party with the player and the crew",
+export const CANVAS_MINIAPP = {
+  barTitle: "// Canvas Miniapp",
+  backLabel: "All demos",
+  loading: "Loading miniapp...",
+  errorTitle: "Failed to load miniapp",
 };
 
 export const DEMOS_SEO = {

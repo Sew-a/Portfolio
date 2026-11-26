@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, CheckCircle2, Code2 } from "lucide-react";
+import { CheckCircle2, Code2 } from "lucide-react";
 import Image from "@/src/components/Image";
 import { paths } from "@/src/routes/mainRoutes";
 import { getProjectIcon } from "@/src/constants/projectIcons";
@@ -84,11 +84,11 @@ export default function ProjectCard({
             to={`${paths.work}/${project.slug}`}
             className="featured-project__link featured-project__link--primary"
           >
-            Case study <ArrowUpRight size={16} />
+            Case study
           </Link>
           {project.links.live && (
             <LiveLink href={project.links.live} className="featured-project__link">
-              Live demo <ArrowUpRight size={16} />
+              Live demo
             </LiveLink>
           )}
           <a
@@ -97,7 +97,7 @@ export default function ProjectCard({
             rel="noreferrer"
             className="featured-project__link"
           >
-            GitHub <ArrowUpRight size={16} />
+            GitHub
           </a>
         </div>
       </div>

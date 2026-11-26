@@ -3,12 +3,11 @@ export const HERO_DATA = {
   /** Hero titles that glitch in and out. Each entry is one title, one array item per line. */
   titles: [
     ["Senior", "Frontend", "Engineer"],
-    ["Senior", "Full-Stack", "Engineer"],
-    ["Senior", "React", "Developer"],
-    ["Frontend", "Architect"],
+    ["Full-Stack", "Engineer"],
+    ["AI", "Engineer"],
   ],
   summary:
-    "5+ years of building web applications at scale, most recently at Picsart, an AI-powered creative platform serving 150M+ users. Focused on frontend architecture, micro-frontends (Module Federation), reusable component libraries, performance and testing.",
+    "Senior Frontend Engineer with 5+ years building React and TypeScript products, most of them at Picsart, an AI-powered creative platform with 150M+ users. Currently a Senior Front-End Developer at Wirestock, an AI data company, implementing frontend and backend features in existing full-stack applications for AI training data projects. I focus on frontend architecture, micro-frontends (Module Federation), reusable component libraries, web performance and testing, and I like owning a feature from idea to production.",
   email: "sevavetisyan97@gmail.com",
   phone: "+374 41 080497",
   linkedin: "https://www.linkedin.com/in/sevak-avetisyan-arm/",
@@ -475,18 +474,6 @@ export type FeaturedItem = {
 
 export const FEATURED_WORK: FeaturedItem[] = [
   {
-    slug: "the-trip",
-    title: "The Trip",
-    tagline: "Top-down neon action game, playable demo",
-    image: PROJECTS[1].image,
-    accent: "#ff007f",
-    href: "/work/the-trip",
-    tags: ["TypeScript", "Canvas 2D", "Web Audio", "Blender", "Claude"],
-    result:
-      "Solo-built five-act story game with a boss fight and a generated maze. Demo of an indie game coming to Unity and C#.",
-    links: PROJECTS[1].links,
-  },
-  {
     slug: "rusty-companion",
     title: "Rusty Companion",
     tagline: "Animated desktop robot that shows what Claude Code is doing",
@@ -559,18 +546,19 @@ export const FEATURED_WORK: FeaturedItem[] = [
 
 export const EXPERIENCE = [
   {
-    company: "Independent and Freelance",
+    company: "Wirestock",
     location: "Remote",
-    period: "Apr 2026 – Present",
+    period: "Oct 2026 – Present",
     companySummary:
-      "Independent frontend work: micro-frontend and real-time products built end to end.",
+      "AI data company supplying image, video, design and music datasets to AI labs from a global network of creators",
     roles: [
       {
-        title: "Senior Frontend Engineer",
-        period: "Apr 2026 – Present",
+        title: "Senior Front-End Developer",
+        period: "Oct 2026 – Present",
         achievements: [
-          "Built Micro Canvas, a Miro-like whiteboard micro-frontend loaded at runtime with Webpack Module Federation (Konva.js), measured at LCP 1.50s, CLS 0.00 and INP 64ms.",
-          "Built a real-time group chat app (React, NestJS, Socket.io, PostgreSQL, Prisma) and a collaborative form builder.",
+          "Implement new features across the frontend and backend of existing full-stack applications for AI training data projects.",
+          "Deliver small, well-scoped features and fixes in established codebases, following the existing architecture, conventions and code review process.",
+          "Review code on AI training projects for correctness, quality and maintainability.",
         ],
       },
     ],
@@ -586,20 +574,20 @@ export const EXPERIENCE = [
         title: "Software Engineer II",
         period: "Mar 2025 – Apr 2026",
         achievements: [
-          "Architected Frontend solutions for the photo editor, File System, component library, and Micro-frontend ecosystem serving 150M+ users.",
-          "Built a component library (~15 components, including a File System) with a unified interface contract for sidebar and full-screen placements, saving 20 hours per sprint.",
-          "Built the Google Picker micro-frontend from scratch (Module Federation): Google Drive import, Google OAuth, APIs and analytics, reused across 4 teams.",
-          "Reduced production bugs in the core photo editor by 9.3% through Datadog-driven root-cause analysis and proper error handling.",
+          "Architected frontend solutions for the photo editor, File System, component library, and micro-frontend ecosystem serving 150M+ users.",
+          "Created a reusable File System library, ~15 reusable components, and a unified interface contract, implementing reusability for both sidebar and full-screen placements with different UIs, saving 20 hours per sprint.",
+          "Built the Google Picker micro-frontend from scratch with Module Federation, Google Auth/OAuth, Google APIs, and analytics, enabling users to import files (images, videos, slides) from Google Drive for use in the editor and file system, and enabling reuse across 4 teams.",
+          "Reduced production bugs in the core editor by 9.3% through Datadog-driven root-cause analysis, identifying and fixing unhandled API responses by implementing proper error handling.",
         ],
       },
       {
         title: "Software Engineer I",
         period: "Apr 2022 – Feb 2025",
         achievements: [
-          "Set up the Commenting micro-frontend from scratch, using Cursor and Claude for API integration, reducing delivery time from 6 to 3 weeks.",
-          "Set up the Storage micro-frontend from scratch and delivered features and improvements on 3+ other Module Federation apps, enabling independent integration and releases.",
-          "Automated landing page data migration from local storage to CDN, optimizing content delivery architecture.",
-          "Increased unit test coverage across the landing and File System projects from ~0 to 50–65% within 3–5 weeks (Jest, React Testing Library).",
+          "Set up a cross-project Commenting micro-frontend from scratch, using Cursor + Claude for the API integration, which cut delivery from 6 to 3 weeks.",
+          "Set up the Storage micro-frontend from scratch and added features to 3+ other Module Federation apps, enabling independent integration and releases.",
+          "Automated landing page data migration from local storage to a CDN.",
+          "Raised unit test coverage (Jest, React Testing Library) on the landing and File System projects from ~0 to 50–65% within 3–5 weeks.",
         ],
       },
       {
@@ -608,7 +596,7 @@ export const EXPERIENCE = [
         achievements: [
           "Built and optimized React/Next.js landing pages for web performance.",
           "Increased the main page Lighthouse performance score to 90.",
-          "Built and contributed to 20+ landing pages, maintaining Lighthouse performance scores of 75–85.",
+          "Built and contributed to 20+ landing pages, maintaining Lighthouse scores of 75–85.",
         ],
       },
     ],
@@ -626,7 +614,7 @@ export const EXPERIENCE = [
         achievements: [
           "Built lightweight landing pages and e-commerce interfaces with HTML, CSS/Sass, JavaScript, jQuery, and React.",
           "Migrated legacy vanilla JavaScript functionality to React, improving maintainability and extensibility.",
-          "Optimized Frontend performance, achieving Lighthouse performance scores of 80–90.",
+          "Optimized frontend performance, achieving 80–90 Lighthouse scores.",
         ],
       },
     ],
@@ -647,9 +635,8 @@ export const SKILL_CATEGORIES = [
 
 export const RESUME = {
   name: "Sevak Avetisyan",
-  title: "Frontend Engineer | React · TypeScript · Micro-Frontend Architecture",
-  headline:
-    "Frontend Engineer | React · TypeScript · Micro-Frontend Architecture",
+  title:
+    "Senior Frontend Engineer | React · TypeScript · Next.js | Full-Stack with Node.js & NestJS | Micro-frontends & Design Systems",
   email: "sevavetisyan97@gmail.com",
   phone: "+374 41 080497",
   location: "Yerevan, Armenia",
@@ -657,7 +644,7 @@ export const RESUME = {
   github: "https://github.com/Sew-a",
   portfolio: "/",
   summary:
-    "Frontend Engineer with 5+ years of building web applications at scale, most recently at Picsart, an AI-powered creative platform serving 150M+ users. Focused on frontend architecture, micro-frontends (Module Federation), reusable component libraries, performance, and testing. Set up 3 production micro-frontends from scratch (Google Picker, Commenting, Storage) and extended 3+ other Module Federation apps, enabling independent releases; built a ~15-component library saving 20 hours per sprint; and reduced production bugs in the core photo editor by 9.3%.",
+    "Senior Frontend Engineer with 5+ years building React and TypeScript products, most of them at Picsart, an AI-powered creative platform with 150M+ users. Currently a Senior Front-End Developer at Wirestock, an AI data company, implementing frontend and backend features in existing full-stack applications for AI training data projects. I focus on frontend architecture, micro-frontends (Module Federation), reusable component libraries, web performance and testing, and I like owning a feature from idea to production. Since April 2026 I have built independent projects with Node.js, NestJS, PostgreSQL, Prisma, Socket.io, Electron and Three.js: a Miro-like whiteboard micro-frontend, a real-time group chat (React client and NestJS backend) and Rusty, an Electron desktop companion for Claude Code.",
   skillGroups: [
     {
       category: "Frontend Development",
@@ -685,13 +672,13 @@ export const RESUME = {
     },
   ],
   education: {
-    degree: "Bachelor's Degree in Information Technologies",
-    school: "National University of Architecture and Construction of Armenia",
+    degree: "Bachelors, Information Technologies",
+    school: "Armenian National University of Architecture and Construction",
     year: "2016 – 2020",
   },
   languages: [
-    { name: "Armenian", level: "Native" },
-    { name: "Russian", level: "C1" },
-    { name: "English", level: "C1" },
+    { name: "Armenian", level: "Native or Bilingual" },
+    { name: "Russian", level: "Full Professional" },
+    { name: "English", level: "Full Professional" },
   ],
 };

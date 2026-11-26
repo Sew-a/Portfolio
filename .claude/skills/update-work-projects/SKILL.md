@@ -28,7 +28,7 @@ Ask for anything missing; never invent metrics or links.
 | `src/pages/work/<slug>/page.tsx` | New project only: copy `src/pages/work/chat-app/page.tsx`, change slug and `<Seo>` title/description. |
 | `src/App.tsx` | New project only: lazy import of that page plus a `<Route path={paths.<camelSlug>}>`. |
 | `src/pages/work/page.tsx` | Update the `<Seo>` description if it lists the case studies. |
-| `src/pages/demos/` | If the project has a playable demo: add `<NAME>_TECHNOLOGIES` and `<NAME>_DEMO` to `constants.ts`, add `_components/<Name>Demo/<Name>Demo.tsx` by copying `ChatDemo` (copy + tech tags + `Link` button + screenshot window), and render it in `DemosExperience.tsx` as another `motion.section` with `demos-page__banner demos-page__banner--chat`. Update `DEMOS_SEO.description`. |
+| `src/pages/demos/` | If the project has a playable demo: add a `<NAME>_DEMO` object to `constants.ts` shaped like `CHAT_DEMO` (label, title, short summary, note, up to 4 `tech`, openLabel, barTitle, image, imageAlt), and render another `<DemoCard {...<NAME>_DEMO} to={paths.x} preview={<Image .../>} />` in the `demos-page__grid` of `DemosExperience.tsx`. Keep summaries to 1–2 sentences so the cards stay compact. Update `DEMOS_HEADER.lead` if it counts the demos, and `DEMOS_SEO.description`. |
 | `README.md` | Add or update the `/work/<slug>` row in the routes table and the `/demos` row. Add or refresh a "<Project> features" block if the project lives in this repo. |
 | `src/components/ExpertiseSection/constants.ts` | Only if the owner asks or the project changes a stated claim there. |
 

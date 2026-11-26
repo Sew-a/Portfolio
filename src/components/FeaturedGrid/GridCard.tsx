@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { Code2 } from "lucide-react";
 import Image from "@/src/components/Image";
 import LiveLink from "@/src/components/ProjectCard/LiveLink";
 import { liveLabel } from "@/src/components/ProjectCard/liveLabel";
@@ -75,12 +75,12 @@ export default function GridCard({ item }: { item: FeaturedItem }) {
           <div className="grid-card__links">
             {links.live && (
               <LiveLink href={links.live} className="grid-card__link">
-                Live demo <ArrowUpRight size={14} />
+                Live demo
               </LiveLink>
             )}
             {links.repo && (
               <a href={links.repo} target="_blank" rel="noreferrer" className="grid-card__link">
-                GitHub <ArrowUpRight size={14} />
+                GitHub
               </a>
             )}
           </div>
