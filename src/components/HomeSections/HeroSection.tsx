@@ -14,12 +14,19 @@ export function HeroSection() {
         <div className="hero__grid-dots" aria-hidden="true" />
         <div className="hero__content">
           <motion.div className="hero__text" {...HERO_ANIMATIONS.text}>
+            <p className="hero__name">{HERO_DATA.name}</p>
             <RotatingTitle titles={HERO_DATA.titles} />
+            <p className="hero__availability">{HERO_DATA.availability}</p>
             <motion.div className="hero__cta" {...HERO_ANIMATIONS.cta}>
               <ActionButton
                 title="My Experience"
                 link="#experience"
                 buttonType={ACTION_BUTTON_TYPE.PRIMARY}
+              />
+              <ActionButton
+                title="Download CV"
+                link={HERO_DATA.cvFile}
+                buttonType={ACTION_BUTTON_TYPE.GHOST}
               />
               <ActionButton
                 title="Demos"

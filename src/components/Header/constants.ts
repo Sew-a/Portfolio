@@ -1,6 +1,6 @@
 import { routeNames, paths } from "@/src/routes/mainRoutes";
 
-export const headerRoutes = routeNames.filter((r) => r.path !== paths.resume);
+export const headerRoutes = routeNames;
 
 export const HEADER_BRAND = "SEV";
 

@@ -106,6 +106,19 @@
     }
   }
 
+  &__name {
+    @include section-label-style;
+    font-family: $font-family-mono;
+    font-size: $fs-sm;
+    margin-bottom: 0.75rem;
+  }
+
+  &__availability {
+    margin-top: 1rem;
+    color: var(--theme-text-secondary);
+    font-size: $fs-body;
+  }
+
   &__cta {
     display: flex;
     gap: 0.75rem;

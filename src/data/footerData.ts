@@ -4,7 +4,9 @@ export const FOOTER_NAV = [
   { label: "Main", href: paths.home },
   { label: "Work", href: paths.work },
   { label: "Demos", href: paths.demos },
+  { label: "Résumé", href: paths.resume },
   { label: "Chat App", href: paths.chat },
+  { label: "Game", href: paths.game },
 ];
 
 export const FOOTER_CONTACT = [

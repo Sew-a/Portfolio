@@ -4,8 +4,11 @@ export const HERO_DATA = {
   titles: [
     ["Senior", "Frontend", "Engineer"],
     ["Full-Stack", "Engineer"],
-    ["AI", "Engineer"],
   ],
+  /** Shown under the name in the hero; keep in step with the LinkedIn "Open to" line. */
+  availability: "Yerevan, Armenia · UTC+4 · Open to remote and hybrid roles",
+  /** PDF in public/, linked from the hero and the header. */
+  cvFile: "/Sevak_Avetisyan_Senior_Frontend_Developer_CV.pdf",
   summary:
     "Senior Frontend Engineer with 5+ years building React and TypeScript products, most of them at Picsart, an AI-powered creative platform with 150M+ users. Currently a Senior Front-End Developer at Wirestock, an AI data company, implementing frontend and backend features in existing full-stack applications for AI training data projects. I focus on frontend architecture, micro-frontends (Module Federation), reusable component libraries, web performance and testing, and I like owning a feature from idea to production.",
   email: "sevavetisyan97@gmail.com",
@@ -527,7 +530,7 @@ export const FEATURED_WORK: FeaturedItem[] = [
     tagline: "Google Drive file picker embedded as micro-frontend",
     image: "https://res.cloudinary.com/dlggumsot/image/upload/v1779292516/MyProject2_dvlxy8.png",
     accent: "#00f0ff",
-    comingSoon: true,
+    href: "/work/google-picker",
     tags: ["React", "Module Federation", "Google OAuth", "Google APIs"],
     result: "Google Drive import inside the editor, reused across 4 teams at Picsart.",
   },

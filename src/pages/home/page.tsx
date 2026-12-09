@@ -4,6 +4,7 @@ import {
   FeaturedWorkSection,
   ExperienceSection,
   SkillsSection,
+  RecommendationsSection,
 } from "@/src/components/HomeSections";
 import ApproachSection from "@/src/components/ApproachSection";
 import Seo from "@/src/components/Seo";
@@ -19,6 +20,7 @@ export default function Homepage() {
       <HeroSection />
       <IntroSection />
       <FeaturedWorkSection />
+      <RecommendationsSection />
       <ExperienceSection />
       <ApproachSection />
       <SkillsSection />

@@ -6,6 +6,7 @@ export const paths = {
     aiAgents: '/work/ai-agents',
     theTrip: '/work/the-trip',
     rustyCompanion: '/work/rusty-companion',
+    googlePicker: '/work/google-picker',
     resume: '/resume',
     playground: '/playground',
     projects: '/projects',
@@ -15,13 +16,12 @@ export const paths = {
     game: '/game',
 }
 
+// Header navigation. The chat and the game are reached from the Demos page and the footer.
 export const routeNames = [
     { name: 'Main', path: paths.home },
     { name: 'Work', path: paths.work },
     { name: 'Demos', path: paths.demos },
-    { name: 'Chat App', path: paths.chat },
-    { name: 'Game', path: paths.game },
-    { name: 'Resume', path: paths.resume },
+    { name: 'Résumé', path: paths.resume },
 ]
 
 export const chatGroupPath = (groupId: string) => `${paths.chat}/${encodeURIComponent(groupId)}`;
