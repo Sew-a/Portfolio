@@ -7,6 +7,7 @@ const eslintConfig = tseslint.config(
   {
     ignores: [
       "dist/**",
+      "coverage/**",
       "node_modules/**",
       "public/**",
     ],
