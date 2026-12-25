@@ -9,8 +9,13 @@ export const HERO_DATA = {
   availability: "Yerevan, Armenia · UTC+4 · Open to remote and hybrid roles",
   /** PDF in public/, linked from the hero and the header. */
   cvFile: "/Sevak_Avetisyan_Senior_Frontend_Developer_CV.pdf",
-  summary:
-    "Senior Frontend Engineer with 5+ years building React and TypeScript products, most of them at Picsart, an AI-powered creative platform with 150M+ users. Currently a Senior Front-End Developer at Wirestock, an AI data company, implementing frontend and backend features in existing full-stack applications for AI training data projects. I focus on frontend architecture, micro-frontends (Module Federation), reusable component libraries, web performance and testing, and I like owning a feature from idea to production.",
+  /** Career story under the hero, one item per paragraph. Same text as the LinkedIn About; keep both in step. */
+  story: [
+    "In my first developer job I moved old vanilla JavaScript to React, and six months later I was at Picsart, building for a platform with 150M+ users.",
+    "I started there with landing pages. Over five years I grew into setting up whole pieces of the product from scratch: three micro-frontends, one of them a Google Drive picker that four teams reused, plus a component library that saved 20 hours every sprint. The part I like most is where a design, another team's code and an outside API have to meet, and the person using it never notices the seams.",
+    "After Picsart I went deeper into the backend with a real-time chat built on NestJS and PostgreSQL, and gave Claude Code a face: Rusty, a desktop robot that shows what it's doing while I work.",
+    "Today I'm a Senior Front-End Developer at Wirestock, building features across the frontend and backend of AI training data projects. I'm always happy to talk about a team where I can take a feature from idea to production.",
+  ],
   email: "sevavetisyan97@gmail.com",
   phone: "+374 41 080497",
   linkedin: "https://www.linkedin.com/in/sevak-avetisyan-arm/",
