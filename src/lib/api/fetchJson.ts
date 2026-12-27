@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { ApiError, Err, Ok, Result } from "./result";
 
+const RATE_LIMIT_MESSAGE = "Too many attempts. Wait a minute and try again.";
+
 /** Extracts `{ message: string | string[] }` from an error body, if present. */
 async function readErrorMessage(response: Response): Promise<string | undefined> {
     try {
@@ -38,10 +40,12 @@ export async function fetchJson<T>(
     }
 
     if (!response.ok) {
+        // The backend's own 429 text is a raw exception name, not something to show users.
+        const message =
+            response.status === 429 ? RATE_LIMIT_MESSAGE : await readErrorMessage(response);
         return Err(
             new ApiError(
-                (await readErrorMessage(response)) ??
-                    `Request failed with status ${response.status}`,
+                message ?? `Request failed with status ${response.status}`,
                 "http",
                 response.status
             )

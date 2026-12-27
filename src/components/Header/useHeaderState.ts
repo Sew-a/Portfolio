@@ -22,5 +22,8 @@ export function useHeaderState() {
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
-  return { pathname, isOpen, isScrolled, toggleMenu };
+  // Links to the current page don't change the pathname, so they close the menu themselves.
+  const closeMenu = () => setIsOpen(false);
+
+  return { pathname, isOpen, isScrolled, toggleMenu, closeMenu };
 }

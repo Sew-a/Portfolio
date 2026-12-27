@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { GROUP_NAME_MAX_LENGTH } from "@/src/pages/chat/constants";
 
 interface CreateGroupFormProps {
   onCreate: (name?: string) => void;
@@ -22,6 +23,7 @@ const CreateGroupForm: React.FC<CreateGroupFormProps> = ({ onCreate, isPending }
           type="text"
           name="group-name"
           placeholder="Group name (optional)"
+          maxLength={GROUP_NAME_MAX_LENGTH}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />

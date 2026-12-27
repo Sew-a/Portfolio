@@ -62,7 +62,6 @@ describe("DemosExperience", () => {
   });
 
   it("goes back to the list and unmounts the remote", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
     const { user } = renderWithRouter(<DemosExperience />);
     await user.click(openCanvas());
     await remote();
@@ -74,10 +73,7 @@ describe("DemosExperience", () => {
     expect(screen.queryByRole("button", { name: "remote canvas" })).not.toBeInTheDocument();
   });
 
-  // BUG: useRemoteComponent calls root.unmount() synchronously inside an effect cleanup, so
-  // leaving the canvas makes React log "Attempted to synchronously unmount a root while
-  // React was already rendering".
-  it.fails("leaves the canvas without React errors", async () => {
+  it("leaves the canvas without React errors", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const { user } = renderWithRouter(<DemosExperience />);
     await user.click(openCanvas());
@@ -85,6 +81,7 @@ describe("DemosExperience", () => {
 
     await user.click(await back());
     await screen.findByRole("button", { name: "Open Canvas" });
+    await vi.waitFor(() => expect(remoteUnmounted).toHaveBeenCalled());
 
     expect(error).not.toHaveBeenCalled();
   });

@@ -86,8 +86,10 @@ npm run dev          # http://localhost:3000
 | `npm run preview` | Serve the production build |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
+| `npm test` | Vitest behavior tests |
+| `npm run coverage` | Tests with a coverage report in `coverage/` |
 
-There is no automated test suite yet.
+Tests sit next to the code they cover (`Name.test.tsx`), with shared helpers in `src/test/`. The chat backend is mocked with MSW and the socket is faked, so tests never reach the real server. On Windows, run them from a path with an uppercase drive letter (`C:\...`).
 
 ### Environment variables
 
@@ -170,8 +172,13 @@ Imports always use the `@/src/...` alias; ESLint rejects parent-relative (`../`)
 
 `.github/workflows/main.yml` runs on pushes and pull requests to `main`:
 
-1. `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build`, then upload `dist/` as an artifact.
-2. On pushes to `main` only: build again and deploy with `railway up --ci`. This needs a `RAILWAY_TOKEN` repository secret (a Railway **project** token).
+1. `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
+2. `scripts/check-server.mjs` starts `npm run dev` and then `npm run preview`, and checks that the page and its JavaScript load.
+3. `dist/` is uploaded as an artifact.
+
+Railway deploys `main` through its own GitHub connection. Turn on **Wait for CI** in the Railway service settings so a failed check stops the deploy.
+
+Every Monday a scheduled Claude agent (`.claude/agents/weekly-check.md`) runs the same checks, refreshes a few tests and opens a pull request with suggestions.
 
 
 The chat backend and the canvas remote are deployed separately from their own repositories.

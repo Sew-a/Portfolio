@@ -9,7 +9,7 @@ import { headerRoutes, HEADER_BRAND, isActiveRoute } from "./constants";
 import "./styles.scss";
 
 export default function Header() {
-  const { pathname, isOpen, isScrolled, toggleMenu } = useHeaderState();
+  const { pathname, isOpen, isScrolled, toggleMenu, closeMenu } = useHeaderState();
   const theme = useAppStore((s) => s.theme);
   const toggleTheme = useAppStore((s) => s.toggleTheme);
   const isSignedIn = useAuthStore((s) => !!s.user);
@@ -27,6 +27,7 @@ export default function Header() {
             <Link
               key={route.path}
               to={route.path}
+              onClick={closeMenu}
               className={`header__nav-link ${isActiveRoute(pathname, route.path) ? "active" : ""}`}
             >
               {route.name}

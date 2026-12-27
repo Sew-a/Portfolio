@@ -44,9 +44,7 @@ describe("JoinGroupForm", () => {
     expect(requests).toHaveLength(0);
   });
 
-  // BUG: `required` accepts spaces and the value is trimmed afterwards, so an empty
-  // invite code is posted to the API.
-  it.fails("does not send a whitespace-only code", async () => {
+  it("does not send a whitespace-only code", async () => {
     const requests = mockApi("post", "/groups/join", () => ({ status: 400, json: {} }));
     const { user, input, submit } = await setup();
 

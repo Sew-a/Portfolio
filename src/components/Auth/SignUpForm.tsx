@@ -1,7 +1,12 @@
 import { useState } from "react";
 import type { SignUpPayload } from "@/src/lib/api/schemas";
 import AvatarPicker from "./AvatarPicker";
-import { PASSWORD_MIN_LENGTH } from "./constants";
+import {
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+} from "./constants";
 
 interface SignUpFormProps {
   onSubmit: (payload: SignUpPayload, avatar: File | null) => void;
@@ -13,12 +18,19 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSubmit, isPending }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [avatar, setAvatar] = useState<File | null>(null);
+  const [usernameError, setUsernameError] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // `required` and `minLength` count spaces, but the backend validates the trimmed name.
+    const trimmedUsername = username.trim();
+    if (trimmedUsername.length < USERNAME_MIN_LENGTH) {
+      setUsernameError(`Username needs at least ${USERNAME_MIN_LENGTH} characters.`);
+      return;
+    }
     onSubmit(
       {
-        username: username.trim(),
+        username: trimmedUsername,
         email: email.trim(),
         password,
       },
@@ -43,10 +55,20 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSubmit, isPending }) => {
         <input
           autoComplete="username"
           required
+          minLength={USERNAME_MIN_LENGTH}
+          maxLength={USERNAME_MAX_LENGTH}
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          onChange={(e) => {
+            setUsername(e.target.value);
+            setUsernameError(null);
+          }}
         />
       </label>
+      {usernameError && (
+        <p className="auth-modal__error" role="alert">
+          {usernameError}
+        </p>
+      )}
       <label className="auth-form__field">
         <span>Email</span>
         <input
@@ -64,6 +86,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSubmit, isPending }) => {
           autoComplete="new-password"
           required
           minLength={PASSWORD_MIN_LENGTH}
+          maxLength={PASSWORD_MAX_LENGTH}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />

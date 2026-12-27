@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Run the same checks CI runs (lint, typecheck, build) and report results. Use after any code change and before saying work is done or committing.
+description: Run the same checks CI runs (lint, typecheck, tests, build) and report results. Use after any code change and before saying work is done or committing.
 ---
 
 # Verify
@@ -9,6 +9,7 @@ Run in order and stop at the first failure:
 
 ```bash
 npm run lint
+npm test
 npm run build   # runs tsc --noEmit, then vite build
 ```
 

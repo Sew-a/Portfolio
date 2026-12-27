@@ -10,7 +10,9 @@ const JoinGroupForm: React.FC<JoinGroupFormProps> = ({ onJoin, isPending }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onJoin(code.trim().toUpperCase());
+    // `required` accepts spaces, so check what is left after trimming.
+    const inviteCode = code.trim().toUpperCase();
+    if (inviteCode) onJoin(inviteCode);
   };
 
   return (

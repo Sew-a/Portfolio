@@ -9,12 +9,12 @@ import "@/src/pages/chat/styles.scss";
 
 function GroupChat({ groupId }: { groupId: string }) {
   // Loads groups too, so a direct link to /chat/:groupId still gets name + invite code.
-  const { groups, groupsLoaded } = useGroups();
+  const { groups, groupsLoaded, error } = useGroups();
   const group = groups.find((g) => g.id === groupId);
 
   return (
     <div className="chat-layout">
-      <ChatSidebar groups={groups} isLoading={!groupsLoaded} />
+      <ChatSidebar groups={groups} isLoading={!groupsLoaded} error={error} />
       <ChatRoom key={groupId} groupId={groupId} group={group} />
     </div>
   );

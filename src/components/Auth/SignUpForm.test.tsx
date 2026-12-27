@@ -54,17 +54,51 @@ describe("SignUpForm", () => {
     expect(requests).toHaveLength(0);
   });
 
-  // BUG: `required` accepts spaces and the value is trimmed afterwards, so a blank
-  // username is posted to the API.
-  it.fails("does not send a whitespace-only username", async () => {
+  it.each([
+    ["a whitespace-only username", "   "],
+    ["a username that is too short once trimmed", " a "],
+  ])("explains and does not send %s", async (_name, username) => {
     const requests = mockApi("post", "/auth/signup", created);
     const { user, fill, submit } = setup();
 
-    await fill({ username: "   " });
+    await fill({ username });
     await user.click(submit());
     await new Promise((resolve) => setTimeout(resolve, 100));
 
     expect(requests).toHaveLength(0);
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("Username"), "da");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("caps the username and password at the backend's limits", async () => {
+    const requests = mockApi("post", "/auth/signup", created);
+    const { user, fill, submit } = setup();
+
+    await fill({ username: "u".repeat(35), password: "" });
+    await user.click(screen.getByLabelText("Password"));
+    await user.paste("p".repeat(200));
+    await user.click(submit());
+
+    await waitFor(() => expect(requests).toHaveLength(1));
+    const { username, password } = requests[0].body as { username: string; password: string };
+    expect(username).toHaveLength(32);
+    expect(password).toHaveLength(128);
+  });
+
+  it("asks to wait when the rate limit is hit", async () => {
+    mockApi("post", "/auth/signup", () => ({
+      status: 429,
+      json: { message: "ThrottlerException: Too Many Requests" },
+    }));
+    const { user, fill, submit } = setup();
+
+    await fill();
+    await user.click(submit());
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/wait a minute/i);
+    expect(submit()).toBeEnabled();
   });
 
   it("shows the server error when the email is taken", async () => {

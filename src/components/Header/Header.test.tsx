@@ -48,9 +48,7 @@ describe("Header mobile menu", () => {
     expect(menuButton().innerHTML).toBe(closedIcon);
   });
 
-  // BUG: the menu only closes when the pathname changes, so tapping the link of the page
-  // you are already on leaves the full-screen mobile menu open.
-  it.fails("closes after tapping the link of the current page", async () => {
+  it("closes after tapping the link of the current page", async () => {
     const { user } = renderWithRouter(<Header />);
     const closedIcon = menuButton().innerHTML;
 

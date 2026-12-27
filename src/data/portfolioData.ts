@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
     icon: "Gamepad2",
     links: {
       live: "/game",
-      repo: "https://github.com/Sew-a/next-gig",
+      repo: "https://github.com/Sew-a/Portfolio",
     },
     techStack: [
       "TypeScript",

@@ -30,8 +30,17 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
+
+      - name: Check that npm run dev works
+        run: node scripts/check-server.mjs dev http://localhost:3000 src/main.tsx src/App.tsx
+
+      - name: Check that the built site works
+        run: node scripts/check-server.mjs preview http://localhost:4173
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

@@ -64,9 +64,7 @@ describe("ChatSidebar on the room page", () => {
     expect(requests[0].authorization).toBe(`Bearer ${TOKEN}`);
   });
 
-  // BUG: GroupChat ignores the error from useGroups and only passes `!groupsLoaded`, so a
-  // failed GET /groups leaves the sidebar on "Loading…" forever with no explanation.
-  it.fails("stops loading when the group list cannot be fetched", async () => {
+  it("stops loading and explains when the group list cannot be fetched", async () => {
     const requests = mockApi("get", "/groups", () => ({ status: 500, json: {} }));
     openRoom();
     await vi.waitFor(() => expect(requests).toHaveLength(1));
@@ -74,5 +72,6 @@ describe("ChatSidebar on the room page", () => {
     await vi.waitFor(() =>
       expect(within(sidebar()).queryByText(/loading/i)).not.toBeInTheDocument(),
     );
+    expect(within(sidebar()).getByRole("alert")).toHaveTextContent("500");
   });
 });

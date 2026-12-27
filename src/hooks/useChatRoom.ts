@@ -81,6 +81,7 @@ export function useChatRoom(groupId: string) {
     const oldest = useChatStore.getState().messagesByGroup[groupId]?.[0];
     if (!oldest) return;
     setIsLoadingOlder(true);
+    setError(null);
     const result = await getMessages(groupId, oldest.id);
     setIsLoadingOlder(false);
     if (!result.ok) {

@@ -7,3 +7,6 @@ export const groupDisplayName = (group: Pick<ChatGroup, "name" | "inviteCode">) 
 
 export const formatMessageTime = (iso: string) =>
   new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+/** Mirrors the backend CreateGroupDto limit. */
+export const GROUP_NAME_MAX_LENGTH = 64;

@@ -7,16 +7,22 @@ import { groupDisplayName } from "@/src/pages/chat/constants";
 interface ChatSidebarProps {
   groups: ChatGroup[];
   isLoading: boolean;
+  /** Why the list could not be loaded; replaces the loading text. */
+  error?: string | null;
 }
 
 /** Every group the user belongs to, for switching chats without going back to the lobby. */
-const ChatSidebar: React.FC<ChatSidebarProps> = ({ groups, isLoading }) => (
+const ChatSidebar: React.FC<ChatSidebarProps> = ({ groups, isLoading, error }) => (
   <aside className="chat-sidebar" aria-label="Your chats">
     <div className="chat-sidebar__head">
       <h2>Chats</h2>
     </div>
 
-    {isLoading ? (
+    {isLoading && error ? (
+      <p className="chat-sidebar__placeholder" role="alert">
+        Couldn&apos;t load your chats. {error}
+      </p>
+    ) : isLoading ? (
       <p className="chat-sidebar__placeholder">Loading…</p>
     ) : (
       <ul className="chat-sidebar__list">

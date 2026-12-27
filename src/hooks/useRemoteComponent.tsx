@@ -36,8 +36,10 @@ export function useRemoteComponent(moduleId: string) {
 
     return () => {
       cancelled = true;
-      rootRef.current?.unmount();
+      const root = rootRef.current;
       rootRef.current = null;
+      // React can't unmount another root while it is still rendering this one.
+      if (root) setTimeout(() => root.unmount());
     };
   }, [moduleId]);
 

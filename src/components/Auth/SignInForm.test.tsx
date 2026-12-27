@@ -95,6 +95,7 @@ describe("SignInForm", () => {
   it.each([
     ["an API message", { message: "Invalid credentials" }, 401, "Invalid credentials"],
     ["a list of validation errors", { message: ["email bad", "password short"] }, 400, "email bad, password short"],
+    ["when to retry after the rate limit", { message: "ThrottlerException: Too Many Requests" }, 429, "Wait a minute"],
     ["a body without a message", {}, 500, "Request failed with status 500"],
     ["a response that does not match the schema", { accessToken: 1 }, 200, "Response failed schema validation"],
   ])("shows %s and stays signed out", async (_name, json, status, message) => {

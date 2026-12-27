@@ -129,9 +129,7 @@ describe("ChatRoom history", () => {
     await waitFor(() => expect(items()).toHaveLength(32));
   });
 
-  // BUG: useChatRoom.loadOlder never clears `error`, so the alert from a failed attempt
-  // stays on screen after the retry succeeds.
-  it.fails("clears the error once a retry succeeds", async () => {
+  it("clears the error once a retry succeeds", async () => {
     const { user } = failOlderOnce();
     await user.click(await screen.findByRole("button", { name: /older/i }));
     await screen.findByRole("alert");

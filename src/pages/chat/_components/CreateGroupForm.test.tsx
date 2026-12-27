@@ -39,6 +39,17 @@ describe("CreateGroupForm", () => {
     expect(useChatStore.getState().groups.map((g) => g.id)).toEqual(["new"]);
   });
 
+  it("caps the name at the backend's 64 characters", async () => {
+    const requests = mockApi("post", "/groups", created);
+    const { user, input, submit } = await setup();
+
+    await user.type(input, "x".repeat(70));
+    await user.click(submit());
+
+    await waitFor(() => expect(requests).toHaveLength(1));
+    expect(requests[0].body).toEqual({ name: "x".repeat(64) });
+  });
+
   it("blocks a second submit while pending", async () => {
     const gate = deferred();
     mockApi("post", "/groups", async () => {
