@@ -21,7 +21,6 @@ Backend: `https://chat-app-production-79fb.up.railway.app`
 
 - Setters keep the React `setX(prev => …)` signature (`store/utils.ts → resolveUpdate`), so existing callers (`useActions`, `useCommandHandler`) only changed their import.
 - Types moved from `contexts/types.ts` to `store/types.ts`.
-- `QueryClientProvider` (still used by Playground) moved into `main.tsx`.
 - The theme class is applied by `useThemeSync()` in `LayoutWrapper`.
 
 ### 2. API layer (`src/lib/api/`)

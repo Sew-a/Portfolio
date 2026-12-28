@@ -8,7 +8,6 @@ export const paths = {
     rustyCompanion: '/work/rusty-companion',
     googlePicker: '/work/google-picker',
     resume: '/resume',
-    playground: '/playground',
     projects: '/projects',
     demos: '/demos',
     chat: '/chat',

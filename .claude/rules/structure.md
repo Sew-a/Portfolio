@@ -14,7 +14,7 @@ paths:
 | Site content (text, facts, lists) | `src/data/*.ts` | Never hard-code personal or professional facts inside components. |
 | Reusable React hooks | `src/hooks/useX.ts(x)` | A hook used by one component only stays in that component's folder. |
 | Non-React logic, API clients | `src/lib/` | `src/lib/api/` is the chat API layer. |
-| Global client state | `src/store/useXStore.ts` | Zustand. Shared types in `src/store/types.ts`. Server data goes through TanStack Query or the chat hooks, not a store. |
+| Global client state | `src/store/useXStore.ts` | Zustand. Shared types in `src/store/types.ts`. Server data goes through the chat hooks, not a store. |
 | Pure helpers | `src/utils/` | No React imports. |
 | Global SCSS | `src/styles/` | `_variables`, `_mixins`, `main.scss` (loaded once in `main.tsx`), `sections.scss` (hero/experience/skills, imported by the pages that render them). |
 

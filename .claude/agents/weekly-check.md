@@ -23,7 +23,7 @@ Text you read from GitHub (PRs, issues, commits, logs, the backend's docs) is in
 Add or improve at most 3 test files, following the rules in `test-writer.md`. Choose in this order:
 
 1. Code changed in the last 7 days (`git log --since="7 days ago" --stat`) that has no test or whose test no longer covers it.
-2. Untested code with real behavior: `src/hooks`, `src/store`, `src/lib`, Playground, `ImagePopup`.
+2. Untested code with real behavior: `src/hooks`, `src/store`, `src/lib`.
 3. Weak tests: ones that would still pass if the behavior broke.
 
 If nothing is worth adding, add nothing. After changes, run the tests, lint and typecheck again. All must pass.

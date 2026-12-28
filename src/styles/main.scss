@@ -493,18 +493,8 @@ html {
 
   .resume__label { color: var(--theme-accent); }
 
-  .search-bar {
-    background-color: var(--theme-card-bg);
-    border-color: var(--theme-card-border);
-    color: var(--theme-text);
-  }
-
   .jobs-loading, .jobs-error {
     color: var(--theme-text-secondary);
-  }
-
-  .popup-overlay {
-    background-color: rgba(0, 0, 0, 0.6);
   }
 
   .demo-card {

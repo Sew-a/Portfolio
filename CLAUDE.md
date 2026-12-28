@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Sevak Avetisyan's personal portfolio. Despite the package name (`next-gig`), this is **not Next.js**: it is a Vite 8 + React 18 SPA with React Router 7, Zustand, TanStack Query and SCSS. `README.md` documents pages, features, architecture and deployment; update it when those change.
+Sevak Avetisyan's personal portfolio. Despite the package name (`next-gig`), this is **not Next.js**: it is a Vite 8 + React 18 SPA with React Router 7, Zustand and SCSS. `README.md` documents pages, features, architecture and deployment; update it when those change.
 
 ## Commands
 
@@ -21,7 +21,7 @@ CI (`.github/workflows/main.yml`) runs `npm ci`, lint, typecheck, tests and buil
 
 ## Architecture in one pass
 
-- `src/main.tsx` → `BrowserRouter` + `QueryClientProvider`. `src/App.tsx` lazy-loads each `src/pages/<route>/page.tsx` inside `LayoutWrapper` (header, footer, theme sync, auth session).
+- `src/main.tsx` → `BrowserRouter`. `src/App.tsx` lazy-loads each `src/pages/<route>/page.tsx` inside `LayoutWrapper` (header, footer, theme sync, auth session).
 - All route paths live in `paths` (`src/routes/mainRoutes.ts`); `routeNames` drives the nav.
 - Content is data, not markup: personal/professional facts in `src/data/`, section copy in `constants.ts` next to the component or page.
 - External pieces: the chat backend (REST + Socket.io, contract in `API.md`) and the Module Federation remote `demos` both live in other repos.
