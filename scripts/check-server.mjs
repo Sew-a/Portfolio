@@ -65,7 +65,7 @@ try {
   if (!html.includes('id="root"')) throw new Error("The page has no #root element");
   console.log(`ok  ${base}`);
 
-  const scripts = [...html.matchAll(/<script[^>]+src="(\/[^"]+)"/g)].map((match) => match[1]);
+  const scripts = [...html.matchAll(/<script[^>]+src="(\/[^"]+)"/g)].map((match) => match[1].replaceAll("&amp;", "&"));
   if (scripts.length === 0) throw new Error("The page loads no JavaScript");
   for (const path of [...scripts, ...extraPaths]) await checkModule(path);
 } catch (error) {

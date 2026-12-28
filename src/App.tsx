@@ -12,7 +12,6 @@ const TheTrip = lazy(() => import("@/src/pages/work/the-trip/page"));
 const RustyCompanion = lazy(() => import("@/src/pages/work/rusty-companion/page"));
 const GooglePicker = lazy(() => import("@/src/pages/work/google-picker/page"));
 const Resume = lazy(() => import("@/src/pages/resume/page"));
-const Playground = lazy(() => import("@/src/pages/playground/page"));
 const Demos = lazy(() => import("@/src/pages/demos/page"));
 const Chat = lazy(() => import("@/src/pages/chat/page"));
 const ChatGroup = lazy(() => import("@/src/pages/chat/group/page"));
@@ -38,7 +37,6 @@ export default function App() {
           <Route path={paths.rustyCompanion} element={<RustyCompanion />} />
           <Route path={paths.googlePicker} element={<GooglePicker />} />
           <Route path={paths.resume} element={<Resume />} />
-          <Route path={paths.playground} element={<Playground />} />
           <Route path={paths.demos} element={<Demos />} />
           <Route path={paths.chat} element={<Chat />} />
           <Route path={paths.chatGroup} element={<ChatGroup />} />

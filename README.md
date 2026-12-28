@@ -25,7 +25,6 @@ Besides presenting experience and projects, the site is itself a working showcas
 | `/chat/:groupId` | Chat room | Sidebar with all your groups, live messages, history, copyable invite code |
 | `/game` | Game | **The Trip**: a top-down neon action game in Canvas 2D (house party → corridors and a boss → a dark maze → home). Keyboard and mouse only; small screens get a notice instead |
 | `/resume` | Résumé | Résumé generated from the same data as the home timeline |
-| `/playground` | Playground | Product search UI (TanStack Query, debounced filtering). Not linked in the nav |
 
 Old `/projects` and `/projects/:slug` URLs redirect to `/work`.
 
@@ -56,7 +55,7 @@ Old `/projects` and `/projects/:slug` URLs redirect to `/work`.
 | Area | Tools |
 | --- | --- |
 | App | React 18, TypeScript (strict), Vite 8, React Router 7 |
-| State & data | Zustand, TanStack Query, Zod, Socket.io client |
+| State & data | Zustand, Zod, Socket.io client |
 | Micro-frontends | `@module-federation/vite` (build), `@module-federation/runtime` (runtime loading) |
 | Styling | SCSS with design tokens and mixins, BEM class names, light and dark themes |
 | Motion & 3D | Framer Motion, Three.js / React Three Fiber |
@@ -110,7 +109,7 @@ In development, chat REST calls go through the Vite proxy (`/chat-api` → `<VIT
 
 ```
 src/
-  main.tsx, App.tsx       Router + QueryClient; every page is lazy-loaded
+  main.tsx, App.tsx       Router; every page is lazy-loaded
   routes/mainRoutes.ts    All route paths (paths) and nav entries (routeNames)
   pages/<route>/page.tsx  One folder per route; "_components" = page-private parts
   components/             Shared UI (Header, Footer, LayoutWrapper, Auth, ProjectCard, ...)
