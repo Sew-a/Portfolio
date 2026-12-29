@@ -7,8 +7,11 @@ $approach-stagger: 72px;
 .approach {
   @include section-padding;
   width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
+
+  // Outranks the pink heading colour set on .main-theme-wrapper.
+  h2.section-title {
+    color: var(--theme-text);
+  }
 
   &__grid {
     display: grid;
@@ -16,6 +19,16 @@ $approach-stagger: 72px;
     align-items: start;
     gap: 32px;
     margin-top: 32px;
+
+    // Blue and orchid on the diagonals, so no two neighbours match.
+    > * {
+      --card-color: var(--theme-accent);
+    }
+
+    > :nth-child(2),
+    > :nth-child(3) {
+      --card-color: var(--theme-secondary);
+    }
 
     // margin, not transform — FadeIn animates the wrapper's transform.
     > :nth-child(2) {
@@ -33,27 +46,20 @@ $approach-stagger: 72px;
 }
 
 .approach-card {
-  --card-accent: var(--theme-accent);
-
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 8px 0 0;
-  border-top: 1px solid var(--card-accent);
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--card-color) 40%, transparent);
+  border-radius: 16px;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--card-color) 14%, var(--theme-card-bg)),
+    color-mix(in srgb, var(--card-color) 4%, var(--theme-card-bg))
+  );
 
-  &--state {
-    --card-accent: #a855f7;
-  }
-
-  &--architecture {
-    --card-accent: #f30086;
-  }
-
-  &--testing {
-    --card-accent: #28c840;
-  }
-
-  &__title {
+  // Under .approach to outrank the pink h3 colour.
+  .approach &__title {
     font-size: $fs-h4;
     font-weight: $fw-bold;
     color: var(--theme-text);
@@ -70,42 +76,12 @@ $approach-stagger: 72px;
     font-weight: $fw-semibold;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: var(--theme-text-muted);
-
-    &--solution {
-      color: var(--card-accent);
-    }
+    color: var(--card-color);
   }
 
   &__text {
     font-size: $fs-sm;
     line-height: 1.7;
-    color: var(--theme-text-secondary);
-  }
-
-  &__tags {
-    list-style: none;
-    margin: 4px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-  }
-
-  &__tag {
-    font-family: $font-family-mono;
-    font-size: $fs-micro;
-    color: var(--theme-text-muted);
-    transition: color 0.2s ease;
-
-    &::before {
-      content: "#";
-      color: var(--card-accent);
-      margin-right: 2px;
-    }
-  }
-
-  &:hover &__tag {
     color: var(--theme-text-secondary);
   }
 }

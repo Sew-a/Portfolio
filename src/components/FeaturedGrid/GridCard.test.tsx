@@ -11,7 +11,6 @@ const item: FeaturedItem = {
   image: "/shot.png",
   accent: "#fff",
   href: "/work/x",
-  tags: ["a"],
   result: "r",
 };
 

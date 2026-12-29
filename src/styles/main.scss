@@ -71,6 +71,14 @@ html {
   }
 }
 
+:root {
+  --page-gutter: #{$gutter-mobile};
+
+  @media (min-width: #{$tablet + 1px}) {
+    --page-gutter: #{$gutter-desktop};
+  }
+}
+
 /* Main Layout Styles */
 .main {
   display: flex;
@@ -116,36 +124,6 @@ html {
   --theme-card-bg: #141419;
   --theme-card-border: #2c2c35;
 
-  // ── Global Button Overrides ──
-  .action-button,
-  .btn-action,
-  .hack-close-btn {
-    border: 1px solid var(--theme-accent);
-    color: var(--theme-accent);
-    box-shadow: none;
-
-    &--primary {
-      background-color: var(--theme-accent);
-      color: #000;
-      border: 1px solid var(--theme-accent);
-
-      &:hover {
-        opacity: 0.9;
-      }
-      &:active {
-        opacity: 0.8;
-      }
-    }
-
-    &:hover:not(.action-button--primary) {
-      background: rgba(0, 240, 255, 0.06);
-      border-color: rgba(0, 240, 255, 0.3);
-    }
-    &:active {
-      opacity: 0.8;
-    }
-  }
-
   // ── Headings & Text ──
   h1, h2, h3,
   .section-title,
@@ -184,7 +162,6 @@ html {
   }
 
   .footer__col-title:hover { color: var(--theme-accent); }
-  .follow-link:hover { color: var(--theme-accent); }
   .portfolio__title::after { background-color: var(--theme-accent); }
   .quote-icon { color: var(--theme-accent); }
 
@@ -236,32 +213,6 @@ html {
 
   body { background-color: var(--theme-bg); }
 
-  .header {
-    background-color: rgba(250, 250, 250, 0.92);
-
-    &--scrolled {
-      background-color: rgba(250, 250, 250, 0.97);
-      border-bottom-color: var(--theme-card-border);
-    }
-  }
-
-  .header__nav-link {
-    color: var(--theme-text-secondary);
-    border-color: transparent;
-
-    &.active {
-      color: var(--theme-accent);
-      border-color: var(--theme-accent);
-      background-color: rgba(0, 119, 182, 0.06);
-    }
-    &:hover:not(.active) {
-      color: var(--theme-accent);
-      border-color: rgba(0, 119, 182, 0.2);
-      background-color: rgba(0, 119, 182, 0.03);
-    }
-  }
-
-  .header__theme-icon { color: var(--theme-accent); }
 
   .hero {
     &::before {
@@ -294,29 +245,7 @@ html {
     &__lead { color: var(--theme-text-secondary); }
   }
 
-  .intro__text { color: var(--theme-text-secondary); }
   .portfolio-home { color: var(--theme-text); }
-
-  .action-button--ghost {
-    color: var(--theme-accent);
-    border-color: var(--theme-card-border);
-    background: transparent;
-
-    &:hover {
-      background: rgba(0, 119, 182, 0.05);
-      border-color: rgba(0, 119, 182, 0.25);
-    }
-  }
-
-  .action-button--primary {
-    background-color: var(--theme-accent);
-    color: #ffffff;
-    border-color: var(--theme-accent);
-
-    &:hover {
-      background-color: #0096c7;
-    }
-  }
 
   .portfolio { background-color: transparent; }
 
@@ -441,8 +370,6 @@ html {
 
   .follow-section__title { color: var(--theme-accent); }
   .follow-section__line { background: linear-gradient(180deg, var(--theme-accent), transparent); }
-  .follow-link { color: var(--theme-text-muted); }
-  .follow-link:hover { color: var(--theme-accent); }
 
   .interactive-text-box {
     background: rgba(255, 255, 255, 0.6);
@@ -476,7 +403,6 @@ html {
     border-color: var(--theme-card-border);
     color: var(--theme-text-secondary);
   }
-  .featured-project__link { color: #18181b; }
 
   .window {
     background: var(--theme-card-bg);
@@ -491,25 +417,9 @@ html {
 
   .window__title { color: var(--theme-text-muted); }
 
-  .resume__label { color: var(--theme-accent); }
 
   .jobs-loading, .jobs-error {
     color: var(--theme-text-secondary);
-  }
-
-  .demo-card {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  }
-
-  .demo-card__open {
-    background-color: var(--theme-accent);
-    color: #ffffff;
-    border-color: var(--theme-accent);
-
-    &:hover {
-      background-color: #0096c7;
-      border-color: #0096c7;
-    }
   }
 
   .canvas-miniapp {
@@ -518,27 +428,8 @@ html {
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
   }
 
-  .canvas-art__toolbar,
-  .canvas-art__panel,
   .canvas-miniapp__bar {
     background: var(--theme-bg-secondary);
-    border-color: var(--theme-card-border);
-  }
-
-  .canvas-art__stage {
-    background:
-      radial-gradient(circle at 50% 40%, rgba(0, 119, 182, 0.05), transparent 60%),
-      var(--theme-card-bg);
-  }
-
-  .canvas-art__toolbar::before {
-    border-color: var(--theme-accent);
-    background: rgba(0, 119, 182, 0.05);
-  }
-
-  .canvas-art__toolbar::after,
-  .canvas-art__panel::before {
-    background: var(--theme-bg);
     border-color: var(--theme-card-border);
   }
 

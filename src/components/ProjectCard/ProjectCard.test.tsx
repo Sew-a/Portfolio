@@ -20,6 +20,7 @@ const project: Project = {
   icon: "Bot",
   links: { live: "https://example.com/app", repo: "https://github.com/x/y" },
   techStack: items("tech", 15),
+  keyTech: items("key", 3),
   highlights: items("point", 7),
   architecture: [],
   features: [],
@@ -46,7 +47,6 @@ describe("ProjectCard links", () => {
       expect(link(name)).toHaveAttribute("target", "_blank");
       expect(link(name)).toHaveAttribute("rel", "noreferrer");
     }
-    expect(screen.getByText("example.com/app")).toBeInTheDocument();
   });
 
   it("navigates in-app for a live demo hosted on this site", async () => {
@@ -66,24 +66,23 @@ describe("ProjectCard links", () => {
   });
 });
 
-describe("ProjectCard content limits", () => {
-  const shown = (prefix: string) => screen.queryAllByText(new RegExp(`^${prefix}-\\d+$`)).length;
-
-  it("truncates highlights and tech in the compact card", () => {
+describe("ProjectCard content", () => {
+  it("shows the description, three points and the key technologies", () => {
     renderWithRouter(<ProjectCard project={project} />);
-    expect(within(screen.getByRole("list")).getAllByRole("listitem")).toHaveLength(4);
-    expect(shown("tech")).toBe(7);
+    expect(screen.getByText(project.summary)).toBeInTheDocument();
+    expect(screen.getAllByText(/^point-\d+$/)).toHaveLength(3);
+    expect(screen.getAllByText(/^key-\d+$/)).toHaveLength(3);
+    expect(screen.queryByText(/^tech-\d+$/)).not.toBeInTheDocument();
   });
 
-  it("shows more in the detailed card", () => {
-    renderWithRouter(<ProjectCard project={project} detailed />);
-    expect(shown("point")).toBe(5);
-    expect(shown("tech")).toBe(12);
+  it("links the title to the case study", () => {
+    renderWithRouter(<ProjectCard project={project} />);
+    expect(link(project.title)).toHaveAttribute("href", "/work/demo-app");
   });
 
   it("requests a resized screenshot from Cloudinary", () => {
     renderWithRouter(<ProjectCard project={project} />);
-    expect(screen.getByRole("img", { name: "fixture screenshot" })).toHaveAttribute(
+    expect(screen.getByRole("img", { hidden: true })).toHaveAttribute(
       "src",
       "https://res.cloudinary.com/dlggumsot/image/upload/f_auto,q_auto,w_720,h_450,c_limit/v1/shot.png",
     );

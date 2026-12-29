@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HERO_DATA, RESUME } from "@/src/data/portfolioData";
+import { HERO_DATA } from "@/src/data/portfolioData";
 import { useEscapeKey } from "@/src/hooks/useEscapeKey";
 import "./styles.scss";
 
@@ -57,8 +57,8 @@ const CONTACT_LINKS = [
   },
   {
     label: "GitHub",
-    value: RESUME.github.replace(/^https:\/\//, ""),
-    href: RESUME.github,
+    value: HERO_DATA.github.replace(/^https:\/\//, ""),
+    href: HERO_DATA.github,
     external: true,
     Icon: GitHubIcon,
   },

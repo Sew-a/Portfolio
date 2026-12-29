@@ -1,6 +1,6 @@
 # Sevak Avetisyan — Portfolio
 
-Personal portfolio of **Sevak Avetisyan, Senior Frontend Engineer** (5+ years, now at Wirestock, previously Picsart, a 150M+ user creative platform).
+Personal portfolio of **Sevak Avetisyan, Senior Software Engineer** (5+ years, now at Wirestock, previously Picsart, a 150M+ user creative platform).
 
 Besides presenting experience and projects, the site is itself a working showcase. It's a **Module Federation host** that loads a whiteboard micro-frontend at runtime, and it ships the **React client of a real-time group chat** backed by a NestJS + Socket.io API.
 
@@ -12,7 +12,7 @@ Besides presenting experience and projects, the site is itself a working showcas
 
 | Route | Page | What it shows |
 | --- | --- | --- |
-| `/` | Home | Hero with the name, a rotating title (words rise in from a blur; fade only with reduced motion), an availability line and Experience / Download CV / Demos buttons (the CV is `public/Sevak_Avetisyan_Senior_Frontend_Developer_CV.pdf`), a short career story (same text as the LinkedIn About), featured work grid, two short recommendation quotes, experience timeline, approach, and the "Technologies I work with" grid. The fixed rail of contact icons on the right opens a panel with email, LinkedIn and GitHub on hover (hidden on phones, where the footer has the same links) |
+| `/` | Home | Hero with the name, a rotating title (words rise in from a blur; fade only with reduced motion), an availability line and Experience / Demos buttons, featured work grid, two short recommendation quotes, experience timeline, approach, and the "Technologies I work with" grid. The fixed rail of contact icons on the right opens a panel with email, LinkedIn and GitHub on hover (hidden on phones, where the footer has the same links) |
 | `/work` | Work | Case-study cards, expertise cards (Full-stack, Game Dev, AI), testimonials |
 | `/work/micro-canvas` | Case study | Micro Canvas: Miro-like whiteboard shipped as a Module Federation remote |
 | `/work/chat-app` | Case study | Real-time Group Chat: React client + NestJS / Socket.io / PostgreSQL backend |
@@ -20,11 +20,10 @@ Besides presenting experience and projects, the site is itself a working showcas
 | `/work/the-trip` | Case study | The Trip: solo-built top-down neon action game (TypeScript + Canvas 2D, Blender art), demo of an upcoming Unity / C# indie game |
 | `/work/google-picker` | Case study | Google Picker micro-frontend (internal Picsart work, no demo or repo): summary, result tiles, an architecture diagram (hosts → Module Federation remote → Google OAuth / Drive APIs), design decisions and a colleague's quote. Content in `src/pages/work/google-picker/constants.ts` |
 | `/work/rusty-companion` | Case study | Rusty Companion: free, open-source desktop robot for Claude Code. Custom page with a live 3D Rusty you can make act out every mood, an event → reaction table, mood sheets and copyable install steps |
-| `/demos` | Demos | Compact grid of three demo cards (The Trip, Group Chat, Canvas miniapp). Game and chat link to their pages; the canvas card opens the live **Canvas miniapp** (loaded at runtime) in place |
+| `/demos` | Demos | A large tile for Group Chat, then smaller ones for the Canvas miniapp and The Trip. Game and chat link to their pages; the canvas tile opens the live **Canvas miniapp** (loaded at runtime) in place |
 | `/chat` | Chat lobby | Sign in, list your groups, create a group or join one with an invite code |
 | `/chat/:groupId` | Chat room | Sidebar with all your groups, live messages, history, copyable invite code |
 | `/game` | Game | **The Trip**: a top-down neon action game in Canvas 2D (house party → corridors and a boss → a dark maze → home). Keyboard and mouse only; small screens get a notice instead |
-| `/resume` | Résumé | Résumé generated from the same data as the home timeline |
 
 Old `/projects` and `/projects/:slug` URLs redirect to `/work`.
 
@@ -123,7 +122,7 @@ src/
 
 Imports always use the `@/src/...` alias; ESLint rejects parent-relative (`../`) imports.
 
-**Content is data-driven.** Hero, experience, résumé, skills, projects and featured work all live in `src/data/portfolioData.ts`. The `EXPERIENCE` array feeds both the home timeline and the résumé, and `PROJECTS` feeds the work cards and the case-study pages. Some copy lives in `components/<Section>/constants.ts`. When updating personal details, keep them consistent with LinkedIn (titles, dates, metrics).
+**Content is data-driven.** Hero, experience, skills, projects and featured work all live in `src/data/portfolioData.ts`. The `EXPERIENCE` array feeds the home timeline, and `PROJECTS` feeds the work cards and the case-study pages. Some copy lives in `components/<Section>/constants.ts`. When updating personal details, keep them consistent with LinkedIn (titles, dates, metrics).
 
 **Layout.** `LayoutWrapper` renders the header, page transitions, the "Follow me" bar, the footer, the animated character, and the auth and settings popups. It also mounts `useThemeSync` and `useAuthSession`.
 
@@ -137,7 +136,7 @@ Imports always use the `@/src/...` alias; ESLint rejects parent-relative (`../`)
 
 **Game.** `src/lib/game/engine.ts` owns the canvas, a 60 Hz fixed-step simulation and the Web Audio synth. React (`src/pages/game/_components/`) mounts it, renders the HUD, dialogue and menus from `useGameStore`, and forwards button clicks back to the engine. The story is a data table (`story/steps.ts`), so adding a chore is one entry; dialogue lives in `story/dialogues.ts` (with a `chain()` helper for multi-line scenes) and scripted scenes in `story/scenes.ts`. The Act 4 maze is generated per run in `levels/maze.ts` (depth-first search plus a few knocked-through dead ends) and built into walls in `levels/labyrinth.ts`. In dev, `window.__smokeSim` exposes the engine and F2 skips the current step.
 
-**SEO.** `index.html` holds default title, description, Open Graph and Twitter tags, including the 1200x630 link-preview card `public/og-image.png`. The header shows Main, Work, Demos and Résumé; the chat and the game are reached from Demos and the footer. Each page renders `<Seo title description />`, which updates the title, description, `og:*` and `twitter:*` tags on navigation.
+**SEO.** `index.html` holds default title, description, Open Graph and Twitter tags, including the 1200x630 link-preview card `public/og-image.png`. The header shows Main, Work, Demos and the light/dark switch; the chat and the game are reached from Demos and the footer. Each page renders `<Seo title description />`, which updates the title, description, `og:*` and `twitter:*` tags on navigation.
 
 ---
 

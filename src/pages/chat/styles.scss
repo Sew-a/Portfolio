@@ -3,14 +3,9 @@
 
 .chat-page {
   width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 2rem;
+  padding-block: 2rem;
+  @include page-gutter;
   color: var(--theme-text);
-
-  @media (max-width: $tablet) {
-    padding: 2rem $gutter-mobile;
-  }
 
   &__title {
     @include section-title-style;
@@ -34,16 +29,15 @@
 // ── Shared bits ──
 .chat-btn {
   @include btn-ghost;
-  padding: 8px 14px;
+  padding: 0.5rem 1.1rem;
 
   &--primary {
     @include btn-primary;
-    padding: 8px 14px;
+    padding: 0.5rem 1.1rem;
   }
 
   &:disabled {
     opacity: 0.5;
-    cursor: not-allowed;
   }
 }
 

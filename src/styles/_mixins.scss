@@ -2,16 +2,24 @@
 @use 'variables' as *;
 
 // ─── Layout ──────────────────────────────────────
+// For full-width elements (with a background): pads the sides so the content
+// lands in the shared column.
+@mixin page-gutter {
+  padding-inline: max(var(--page-gutter), calc((100% - #{$max-width}) / 2));
+}
+
+// For inner wrappers: the shared column itself.
 @mixin content-wrapper {
-  max-width: $max-width;
-  margin: 0 auto;
+  width: min(#{$max-width}, calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
 }
 
 @mixin section-padding {
-  padding: 4rem 4rem;
+  padding-block: 4rem;
+  @include page-gutter;
 
   @media (max-width: $tablet) {
-    padding: 2.5rem $gutter-mobile;
+    padding-block: 2.5rem;
   }
 }
 
@@ -65,48 +73,72 @@ $slant: 6vw;
   margin-bottom: 2rem;
 }
 
+// ─── Buttons ─────────────────────────────────────
+// Pills: filled with the accent gradient (primary) or outlined with it (ghost).
+// Header and footer controls are styled separately.
 @mixin btn-base {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 18px;
-  border-radius: $border-radius-md;
+  gap: 8px;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: $font-family-sans;
   font-size: $fs-sm;
   font-weight: $fw-semibold;
+  line-height: 1.4; // <button> and <a> render at the same height
   text-decoration: none;
-  transition: all 0.15s ease;
   cursor: pointer;
-  border: 1px solid transparent;
-  position: relative;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-family: $font-family-sans;
-}
+  transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 
-@mixin btn-primary {
-  @include btn-base;
-  background: $accent-main;
-  color: #000;
-  border: 1px solid $accent-main;
+  svg {
+    flex-shrink: 0;
+  }
 
   &:hover {
-    background: $accent-hover;
-    border-color: $accent-hover;
-    opacity: 0.9;
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow: 0 8px 24px rgba(208, 0, 114, 0.28);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    transform: none;
+    filter: none;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }
 
-@mixin btn-ghost {
+@mixin btn-primary($gradient: $btn-gradient) {
   @include btn-base;
-  background: transparent;
-  color: $accent-main;
-  border: 1px solid $border-color;
+  background: $gradient border-box;
+  color: #fff;
+}
 
-  &:hover {
-    background: rgba(0, 240, 255, 0.06);
-    border-color: rgba(0, 240, 255, 0.3);
-    color: $accent-hover;
+@mixin btn-ghost($gradient: $btn-gradient) {
+  @include btn-base;
+  background:
+    linear-gradient(var(--theme-bg), var(--theme-bg)) padding-box,
+    $gradient border-box;
+  color: var(--theme-text);
+
+  &:hover:not(:disabled) {
+    background: $gradient border-box;
+    color: #fff;
   }
 }
 

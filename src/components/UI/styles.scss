@@ -22,46 +22,4 @@
     @include btn-ghost;
   }
 
-  &--action {
-    background-color: rgba(255, 255, 255, 0.05);
-    border: none;
-    font-size: $fs-sm;
-    clip-path: polygon(8px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 8px);
-    filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.4));
-
-    &:hover {
-      background-color: rgba(255, 255, 255, 0.1);
-      transform: translateY(1px);
-      filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4));
-    }
-
-    &:active {
-      transform: translateY(3px);
-      filter: none;
-    }
-  }
-
-  &--standard {
-    background-color: #e8001a;
-    color: #fff;
-    border: 2px solid #e8001a;
-    border-radius: 0;
-    clip-path: polygon(12px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 12px);
-    filter: drop-shadow(0 5px 0 #8a0010) drop-shadow(0 0 8px rgba(232, 0, 26, 0.3));
-    font-family: $font-family-sans;
-    font-weight: $fw-bold;
-    letter-spacing: 0.1em;
-
-    &:hover {
-      background-color: #ff1a2e;
-      border-color: #ff1a2e;
-      transform: translateY(2px);
-      filter: drop-shadow(0 3px 0 #8a0010) drop-shadow(0 0 16px rgba(232, 0, 26, 0.55));
-    }
-
-    &:active {
-      transform: translateY(5px);
-      filter: none;
-    }
-  }
 }

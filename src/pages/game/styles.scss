@@ -494,60 +494,26 @@ $game-text: #e0e0ff;
   }
 
   &__btn {
-    padding: 12px;
-    background: transparent;
-    border: 2px solid $game-cyan;
-    border-radius: $border-radius-lg;
-    font-family: $font-family-mono;
+    @include btn-primary;
     font-size: $fs-body;
-    font-weight: $fw-bold;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: $game-cyan;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-
-    &:hover,
-    &:focus-visible {
-      background: $game-cyan;
-      color: #000;
-      box-shadow: 0 0 20px $game-cyan;
-    }
 
     &--ghost {
-      border-width: 1px;
-      border-color: rgba(255, 255, 255, 0.2);
+      @include btn-ghost;
+      // The overlay is dark in both themes.
+      background:
+        linear-gradient(#12121f, #12121f) padding-box,
+        $btn-gradient border-box;
       color: #c0c0e0;
       font-size: $fs-sm;
-
-      &:hover,
-      &:focus-visible {
-        background: rgba(255, 255, 255, 0.08);
-        color: #fff;
-        box-shadow: none;
-      }
     }
 
     &--danger {
-      border-color: $game-pink;
-      color: $game-pink;
-
-      &:hover,
-      &:focus-visible {
-        background: $game-pink;
-        box-shadow: 0 0 20px $game-pink;
-      }
+      background: linear-gradient(90deg, $accent-red-dark, $accent-red) border-box;
     }
 
     &--gold {
-      border-color: $game-yellow;
-      color: $game-yellow;
-
-      &:hover,
-      &:focus-visible {
-        background: $game-yellow;
-        box-shadow: 0 0 20px $game-yellow;
-      }
+      background: $game-yellow border-box;
+      color: #000;
     }
   }
 

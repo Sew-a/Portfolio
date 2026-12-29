@@ -1,6 +1,5 @@
 import {
   HeroSection,
-  IntroSection,
   FeaturedWorkSection,
   ExperienceSection,
   SkillsSection,
@@ -14,11 +13,10 @@ export default function Homepage() {
   return (
     <main className="portfolio-home">
       <Seo
-        title="Sevak Avetisyan — Senior Frontend & Full-Stack Engineer · React, TypeScript, NestJS"
-        description="Senior Frontend Engineer at Wirestock with 5+ years building React and TypeScript products, most of them at Picsart (150M+ users). Micro-frontends, design systems and full-stack work with Node.js and NestJS."
+        title="Sevak Avetisyan — Senior Software Engineer · React, TypeScript, Node.js, NestJS"
+        description="Senior Software Engineer, full-stack with React, TypeScript, Node.js and NestJS. AI-native development with Claude Code. Ex-Picsart (150M+ users). Open to remote roles worldwide and on-site or hybrid."
       />
       <HeroSection />
-      <IntroSection />
       <FeaturedWorkSection />
       <RecommendationsSection />
       <ExperienceSection />

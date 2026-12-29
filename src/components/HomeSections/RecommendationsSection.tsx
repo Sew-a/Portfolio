@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Quote } from "lucide-react";
+import { ArrowRight, Quote } from "lucide-react";
 import { FadeIn } from "@/src/components/UI";
 import { testimonialsData } from "@/src/data/testimonialsData";
 import { paths } from "@/src/routes/mainRoutes";
@@ -25,7 +25,7 @@ export function RecommendationsSection() {
           ))}
         </div>
         <Link to={paths.work} className="recommendations__more">
-          Read all {testimonialsData.length} recommendations →
+          Read all {testimonialsData.length} recommendations <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </FadeIn>
     </section>

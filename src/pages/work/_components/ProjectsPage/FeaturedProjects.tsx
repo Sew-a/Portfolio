@@ -16,7 +16,6 @@ export default function FeaturedProjects() {
             key={project.slug}
             project={project}
             reverse={index % 2 === 1}
-            detailed
           />
         ))}
       </div>

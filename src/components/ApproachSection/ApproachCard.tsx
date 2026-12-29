@@ -20,19 +20,9 @@ export default function ApproachCard({ item, delay = 0 }: ApproachCardProps) {
         </div>
 
         <div className="approach-card__block approach-card__block--solution">
-          <span className="approach-card__label approach-card__label--solution">
-            Solution
-          </span>
+          <span className="approach-card__label">Solution</span>
           <p className="approach-card__text">{item.solution}</p>
         </div>
-
-        <ul className="approach-card__tags">
-          {item.tags.map((tag) => (
-            <li key={tag} className="approach-card__tag">
-              {tag}
-            </li>
-          ))}
-        </ul>
       </article>
     </FadeIn>
   );

@@ -2,7 +2,6 @@
 @use "./mixins" as *;
 
 .recommendations {
-  @include content-wrapper;
   @include section-padding;
 
   &__label {
@@ -64,10 +63,7 @@
   }
 
   &__more {
-    display: inline-block;
+    @include btn-ghost;
     margin-top: 1.5rem;
-    color: $accent-main;
-    font-size: $fs-sm;
-    font-family: $font-family-mono;
   }
 }

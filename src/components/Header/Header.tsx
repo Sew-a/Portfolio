@@ -5,7 +5,7 @@ import { paths } from "@/src/routes/mainRoutes";
 import { UserMenu } from "@/src/components/Auth";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useHeaderState } from "./useHeaderState";
-import { headerRoutes, HEADER_BRAND, isActiveRoute } from "./constants";
+import { headerRoutes, HEADER_BRAND, THEME_SWITCH_LABEL, isActiveRoute } from "./constants";
 import "./styles.scss";
 
 export default function Header() {
@@ -21,7 +21,20 @@ export default function Header() {
       className={`header ${isScrolled ? "header--scrolled" : ""} ${isOpen ? "header--menu-open" : ""}`}
     >
       <div className="header__inner">
-        <div className="header__logo">{HEADER_BRAND}</div>
+        <div className="header__logo">
+          <Link
+            to={paths.home}
+            className="header__logo-link"
+            aria-label={`${HEADER_BRAND}, go to main page`}
+            // Already on the main page, the route doesn't change, so scroll up by hand.
+            onClick={() => {
+              closeMenu();
+              window.scrollTo({ top: 0 });
+            }}
+          >
+            {HEADER_BRAND}
+          </Link>
+        </div>
         <nav className={`header__nav ${isOpen ? "header__nav--open" : ""}`}>
           {headerRoutes.map((route) => (
             <Link
@@ -33,18 +46,18 @@ export default function Header() {
               {route.name}
             </Link>
           ))}
-        </nav>
-
-        <div className="header__controls">
           <button
-            className="header__theme-toggle"
+            type="button"
+            className="header__nav-link header__switch"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
-            <span className="header__theme-icon">
-              {theme === "dark" ? <Moon size={16} /> : <Sun size={16} />}
-            </span>
+            {theme === "dark" ? <Moon size={15} aria-hidden="true" /> : <Sun size={15} aria-hidden="true" />}
+            {THEME_SWITCH_LABEL}
           </button>
+        </nav>
+
+        <div className="header__controls">
           {showUserMenu && <UserMenu />}
         </div>
 

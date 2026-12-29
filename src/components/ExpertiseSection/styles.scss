@@ -1,13 +1,8 @@
 @use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
 
 .grid-wrapper {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 4rem;
-
-    @media (max-width: 768px) {
-        padding: 0 1.5rem;
-    }
+    @include page-gutter;
 }
 
 .expertise-section {

@@ -2,23 +2,15 @@ export const HERO_DATA = {
   name: "Sevak Avetisyan",
   /** Hero titles that rotate word by word. Each entry is one title, one array item per line. */
   titles: [
-    ["Senior", "Frontend", "Engineer"],
+    ["Senior", "Software", "Engineer"],
     ["Full-Stack", "Engineer"],
   ],
   /** Shown under the name in the hero; keep in step with the LinkedIn "Open to" line. */
-  availability: "Yerevan, Armenia · UTC+4 · Open to remote and hybrid roles",
-  /** PDF in public/, linked from the hero and the header. */
-  cvFile: "/Sevak_Avetisyan_Senior_Frontend_Developer_CV.pdf",
-  /** Career story under the hero, one item per paragraph. Same text as the LinkedIn About; keep both in step. */
-  story: [
-    "In my first developer job I moved old vanilla JavaScript to React, and six months later I was at Picsart, building for a platform with 150M+ users.",
-    "I started there with landing pages. Over five years I grew into setting up whole pieces of the product from scratch: three micro-frontends, one of them a Google Drive picker that four teams reused, plus a component library that saved 20 hours every sprint. The part I like most is where a design, another team's code and an outside API have to meet, and the person using it never notices the seams.",
-    "After Picsart I went deeper into the backend with a real-time chat built on NestJS and PostgreSQL, and gave Claude Code a face: Rusty, a desktop robot that shows what it's doing while I work.",
-    "Today I'm a Senior Front-End Developer at Wirestock, building features across the frontend and backend of AI training data projects. I'm always happy to talk about a team where I can take a feature from idea to production.",
-  ],
+  availability: "Yerevan, Armenia · UTC+4 · Open to remote roles worldwide and on-site or hybrid",
   email: "sevavetisyan97@gmail.com",
   phone: "+374 41 080497",
   linkedin: "https://www.linkedin.com/in/sevak-avetisyan-arm/",
+  github: "https://github.com/Sew-a",
 };
 
 export type Project = {
@@ -36,6 +28,8 @@ export type Project = {
   icon: string;
   links: { live?: string; repo: string };
   techStack: string[];
+  /** The few must-know technologies shown on the Work page card. */
+  keyTech: string[];
   highlights: string[];
   architecture: { title: string; desc: string }[];
   features: { title: string; desc: string }[];
@@ -46,7 +40,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "rusty-companion",
     title: "Rusty Companion",
-    tagline: "A little animated robot on your desktop that shows what Claude Code is doing",
+    tagline: "Desktop robot for Claude Code",
     summary:
       "Rusty is a free, open-source desktop companion for Claude Code. While Claude works in the terminal or the Claude desktop app, Rusty thinks, gets busy, points at the browser, asks for your permission, cheers when a task is done and reads a short summary of the reply aloud. Anyone can download it from GitHub and run it on Windows, with macOS in beta.",
     description:
@@ -72,6 +66,7 @@ export const PROJECTS: Project[] = [
       "esbuild",
       "Vitest",
     ],
+    keyTech: ["Electron", "TypeScript", "three.js", "Claude Code"],
     highlights: [
       "Free and open source: clone it from GitHub, run npm install and npm start",
       "Reacts live to Claude Code in the terminal and in the Claude desktop app's Code tab",
@@ -131,7 +126,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "the-trip",
     title: "The Trip",
-    tagline: "Top-down neon action game, a playable demo of an upcoming Unity indie title",
+    tagline: "Top-down neon action game",
     summary:
       "A story-driven top-down action game I designed and built on my own: a house party that turns into a trip through shadow corridors, a boss fight and a maze with no way out, ending quietly back home. It runs in the browser on a custom TypeScript + Canvas 2D engine. This is the demo version; the full indie game is being built in Unity and C#.",
     description:
@@ -158,6 +153,7 @@ export const PROJECTS: Project[] = [
       "Python",
       "Claude",
     ],
+    keyTech: ["TypeScript", "Canvas 2D", "Blender", "Claude"],
     highlights: [
       "Built solo: game design, story, engine code and Blender art",
       "Five acts: party chores, shadow corridors, a three-phase boss, a generated maze and a quiet ending",
@@ -213,7 +209,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "micro-canvas",
     title: "Micro Canvas",
-    tagline: "Miro-like whiteboard shipped as a Module Federation remote",
+    tagline: "Miro-like whiteboard",
     summary:
       "An infinite-canvas whiteboard built with React, Konva, and Zustand, deployed on its own and loaded into this portfolio at runtime through Module Federation. Draw, add shapes, text and sticky notes, zoom and pan, then export the board to PNG or JSON.",
     description:
@@ -239,6 +235,7 @@ export const PROJECTS: Project[] = [
       "react-konva",
       "Zustand",
     ],
+    keyTech: ["React", "TypeScript", "Module Federation", "Konva"],
     highlights: [
       "Ships as a Module Federation remote and loads into this portfolio at runtime",
       "Infinite dark grid with cursor-anchored zoom and Space / drag-to-pan",
@@ -294,7 +291,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "chat-app",
     title: "Real-time Group Chat",
-    tagline: "React client + NestJS / Socket.io backend with invite-code groups",
+    tagline: "Invite-code chat rooms",
     summary:
       "A full-stack group chat: sign up, create a group to get an invite code or join one, then message everyone in the room in real time. The React client lives in this portfolio at /chat, and the NestJS backend runs on Railway with PostgreSQL.",
     description:
@@ -324,6 +321,7 @@ export const PROJECTS: Project[] = [
       "Railway Buckets",
       "Railway",
     ],
+    keyTech: ["React", "NestJS", "Socket.io", "PostgreSQL"],
     highlights: [
       "Real-time messaging over a Socket.io gateway with JWT-authenticated handshakes",
       "Invite-code groups: create a room or join one with an 8-character code",
@@ -385,7 +383,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "ai-agents",
     title: "AI Agents & Prompt Engineering Hub",
-    tagline: "A practical LLM knowledge platform — prompts, agents & RAG made copyable",
+    tagline: "Prompts, agents and RAG guides",
     summary:
       "A curated educational platform teaching prompt engineering, AI agents, RAG, and reusable agent workflows — with copyable examples for ChatGPT, Claude, Gemini, and more. Served statically to thousands, built with Next.js 16 + React Compiler.",
     description:
@@ -411,6 +409,7 @@ export const PROJECTS: Project[] = [
       "Cloudflare Pages/Workers",
       "OpenNext",
     ],
+    keyTech: ["Next.js", "React", "TypeScript", "Cloudflare"],
     highlights: [
       "9 prompt techniques with copyable examples, from zero-shot to Reflexion",
       "AI agents deep-dive: planning, tools, memory, workflows vs agents",
@@ -473,7 +472,6 @@ export type FeaturedItem = {
   accent: string;
   href?: string;
   comingSoon?: boolean;
-  tags: string[];
   /** One measurable result shown under the title. */
   result: string;
   /** Omitted for internal Picsart work that has no public demo or repo. */
@@ -484,11 +482,10 @@ export const FEATURED_WORK: FeaturedItem[] = [
   {
     slug: "rusty-companion",
     title: "Rusty Companion",
-    tagline: "Animated desktop robot that shows what Claude Code is doing",
+    tagline: "Desktop robot for Claude Code",
     image: PROJECTS[0].image,
     accent: "#d97757",
     href: "/work/rusty-companion",
-    tags: ["Electron", "three.js", "Blender", "Claude Code hooks", "TypeScript"],
     result:
       "Free and open source on GitHub: he thinks, works, asks for permission and reads Claude's replies aloud, all on your machine.",
     links: PROJECTS[0].links,
@@ -496,11 +493,10 @@ export const FEATURED_WORK: FeaturedItem[] = [
   {
     slug: "micro-canvas",
     title: "Micro Canvas",
-    tagline: "Miro-like whiteboard loaded at runtime via Module Federation",
+    tagline: "Miro-like whiteboard",
     image: PROJECTS[2].image,
     accent: "#00f0ff",
     href: "/work/micro-canvas",
-    tags: ["React", "TypeScript", "Vite", "Module Federation", "Konva.js"],
     result:
       "Miro-like whiteboard shipped as an independent module and loaded at runtime. LCP 1.50s, CLS 0.00, INP 64ms.",
     links: PROJECTS[2].links,
@@ -508,11 +504,10 @@ export const FEATURED_WORK: FeaturedItem[] = [
   {
     slug: "chat-app",
     title: "Real-time Group Chat",
-    tagline: "React + NestJS / Socket.io group chat",
+    tagline: "Invite-code chat rooms",
     image: PROJECTS[3].image,
     accent: "#ff2d95",
     href: "/work/chat-app",
-    tags: ["React", "NestJS", "Socket.io", "PostgreSQL", "Prisma"],
     result:
       "Sign in, create a group, share the invite code, and only people with the code can join. Live updates over WebSockets.",
     links: PROJECTS[3].links,
@@ -520,11 +515,10 @@ export const FEATURED_WORK: FeaturedItem[] = [
   {
     slug: "ai-agents",
     title: "AI Agents & Prompt Engineering Hub",
-    tagline: "Prompt engineering, agents & RAG made copyable",
+    tagline: "Prompts, agents and RAG guides",
     image: PROJECTS[4].image,
     accent: "#a855f7",
     href: "/work/ai-agents",
-    tags: ["Next.js 16", "React 19", "Cloudflare"],
     result:
       "11 pages on prompts, agents and RAG, with client-side search and a comparison of 9 open-source coding agents.",
     links: PROJECTS[4].links,
@@ -536,7 +530,6 @@ export const FEATURED_WORK: FeaturedItem[] = [
     image: "https://res.cloudinary.com/dlggumsot/image/upload/v1779292516/MyProject2_dvlxy8.png",
     accent: "#00f0ff",
     href: "/work/google-picker",
-    tags: ["React", "Module Federation", "Google OAuth", "Google APIs"],
     result: "Google Drive import inside the editor, reused across 4 teams at Picsart.",
   },
   {
@@ -546,7 +539,6 @@ export const FEATURED_WORK: FeaturedItem[] = [
     image: "https://res.cloudinary.com/dlggumsot/image/upload/v1779292518/MyProject3_yzfsbw.png",
     accent: "#a855f7",
     comingSoon: true,
-    tags: ["React", "TypeScript"],
     result:
       "About 15 reusable components with one interface for sidebar and full-screen use, saving 20 hours per sprint.",
   },
@@ -640,53 +632,3 @@ export const SKILL_CATEGORIES = [
   { cat: "AI-Enhanced Dev", items: ["Claude Code", "Cursor", "Claude", "Copilot", "AI Agents", "Prompt Engineering"] },
   { cat: "Game Development", items: ["Unity", "C#", "Blender", "Pixel Art"] },
 ];
-
-export const RESUME = {
-  name: "Sevak Avetisyan",
-  title:
-    "Senior Frontend Engineer | React · TypeScript · Next.js | Full-Stack with Node.js & NestJS | Micro-frontends & Design Systems",
-  email: "sevavetisyan97@gmail.com",
-  phone: "+374 41 080497",
-  location: "Yerevan, Armenia",
-  linkedin: "https://www.linkedin.com/in/sevak-avetisyan-arm/",
-  github: "https://github.com/Sew-a",
-  portfolio: "/",
-  summary:
-    "Senior Frontend Engineer with 5+ years building React and TypeScript products, most of them at Picsart, an AI-powered creative platform with 150M+ users. Currently a Senior Front-End Developer at Wirestock, an AI data company, implementing frontend and backend features in existing full-stack applications for AI training data projects. I focus on frontend architecture, micro-frontends (Module Federation), reusable component libraries, web performance and testing, and I like owning a feature from idea to production. Since April 2026 I have built independent projects with Node.js, NestJS, PostgreSQL, Prisma, Socket.io, Electron and Three.js: a Miro-like whiteboard micro-frontend, a real-time group chat (React client and NestJS backend) and Rusty, an Electron desktop companion for Claude Code.",
-  skillGroups: [
-    {
-      category: "Frontend Development",
-      items: ["React", "TypeScript", "JavaScript", "Next.js", "HTML5", "CSS3/Sass", "Tailwind", "JSS", "Konva"],
-    },
-    {
-      category: "State Management & Data",
-      items: ["Redux", "Zustand", "TanStack Query", "GraphQL"],
-    },
-    {
-      category: "Architecture",
-      items: ["Micro-frontends", "Module Federation", "Frontend Architecture", "Component Architecture", "Reusable Components"],
-    },
-    {
-      category: "Backend & Build",
-      items: ["Node.js", "Express", "NestJS", "Socket.io/WebSockets", "MongoDB", "PostgreSQL/Prisma", "Webpack", "Vite", "Docker"],
-    },
-    {
-      category: "Testing, Monitoring & Design Systems",
-      items: ["Jest", "React Testing Library", "Storybook", "Datadog"],
-    },
-    {
-      category: "AI-assisted Development",
-      items: ["Claude Code", "Cursor", "Claude"],
-    },
-  ],
-  education: {
-    degree: "Bachelors, Information Technologies",
-    school: "Armenian National University of Architecture and Construction",
-    year: "2016 – 2020",
-  },
-  languages: [
-    { name: "Armenian", level: "Native or Bilingual" },
-    { name: "Russian", level: "Full Professional" },
-    { name: "English", level: "Full Professional" },
-  ],
-};

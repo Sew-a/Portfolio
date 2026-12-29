@@ -24,7 +24,8 @@ $rusty-ink: #2b211c;
 .rusty-hero {
   position: relative;
   overflow: hidden;
-  padding: 2rem 1.5rem 4rem;
+  padding-block: 2rem 4rem;
+  @include page-gutter;
 
   &__glow {
     position: absolute;
@@ -39,8 +40,6 @@ $rusty-ink: #2b211c;
 
   &__inner {
     position: relative;
-    max-width: 1240px;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 3.5rem;
@@ -144,43 +143,12 @@ $rusty-ink: #2b211c;
     margin-top: 0.4rem;
   }
 
+  // Rusty's page keeps his orange in place of the site gradient.
   &__btn {
-    @include btn-base;
-    padding: 0.8rem 1.4rem;
-    border-radius: 999px;
-    color: var(--theme-text);
-    border-color: var(--theme-border);
-    background: transparent;
-
-    svg {
-      transition: transform 0.2s ease;
-    }
-
-    &:hover {
-      border-color: $rusty-orange;
-      color: $rusty-orange;
-
-      svg {
-        transform: translateY(2px);
-      }
-    }
+    @include btn-ghost(linear-gradient(90deg, #a94f30, $rusty-orange));
 
     &--primary {
-      color: $rusty-ink;
-      background: $rusty-orange;
-      border-color: $rusty-orange;
-      font-weight: $fw-bold;
-      box-shadow: 0 8px 30px rgba($rusty-orange, 0.35);
-
-      &:hover {
-        color: $rusty-ink;
-        background: color-mix(in srgb, #{$rusty-orange} 85%, white);
-        transform: translateY(-2px);
-
-        svg {
-          transform: rotate(-8deg);
-        }
-      }
+      @include btn-primary(linear-gradient(90deg, #a94f30, #c2603f));
     }
   }
 

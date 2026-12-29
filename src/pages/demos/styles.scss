@@ -7,8 +7,6 @@
   &__list,
   &__miniapp {
     @include section-padding;
-    max-width: 1240px;
-    margin: 0 auto;
     padding-top: 6.5rem;
 
     @media (max-width: $tablet) {
@@ -20,43 +18,28 @@
     margin-bottom: 2rem;
   }
 
-  &__label {
-    @include section-label-style;
-  }
-
   // Doubled class beats the global `.main-theme-wrapper h1` accent colour.
   &__title#{&}__title {
-    font-size: $fs-h1;
+    font-size: $fs-display;
     font-weight: $fw-bold;
     line-height: 1.05;
     color: var(--theme-text);
     margin: 0;
   }
 
-  &__dot {
-    color: var(--theme-accent);
-  }
-
   &__lead {
     margin-top: 0.6rem;
     color: var(--theme-text-secondary);
-    font-size: $fs-body;
-    line-height: 1.6;
+    font-size: $fs-lead;
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
-
-    @media (max-width: $desktop) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
     @media (max-width: $tablet) {
       grid-template-columns: minmax(0, 1fr);
-      max-width: 460px;
-      margin: 0 auto;
     }
   }
 
@@ -66,226 +49,114 @@
   }
 }
 
-// ─── Demo card ────────────────────────────────────
+// ─── Demo tile: screenshot with the text laid over it ───
+// Text sits on a dark scrim over the image, so its colours don't follow the theme.
 .demo-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 0.6rem;
-  background: var(--theme-card-bg);
-  border: 1px solid var(--theme-card-border);
-  border-radius: $border-radius-lg;
-  @include card-hover-glow;
+  justify-content: flex-end;
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: $border-radius-xl;
+  background: $bg-dark;
 
-  &__window {
-    border: 1px solid var(--theme-card-border);
-    border-radius: $border-radius-md;
-    overflow: hidden;
-    background: var(--theme-bg);
-  }
+  &--featured {
+    grid-column: 1 / -1;
+    min-height: 560px;
 
-  &__bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 10px;
-    border-bottom: 1px solid var(--theme-card-border);
-  }
-
-  &__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-
-    &--red { background: #ff5f57; }
-    &--yellow { background: #febc2e; }
-    &--green { background: #28c840; }
-  }
-
-  &__bar-title {
-    margin-left: 6px;
-    color: var(--theme-text-muted);
-    font-family: $font-family-mono;
-    font-size: $fs-micro;
-  }
-
-  &__preview {
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
+    @media (max-width: $tablet) {
+      min-height: 460px;
     }
   }
 
-  &:hover &__preview img {
-    transform: scale(1.03);
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+
+    &--right {
+      object-position: right top;
+    }
+  }
+
+  &:hover &__image {
+    transform: scale(1.04);
   }
 
   &__body {
-    flex: 1;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 0.9rem 0.4rem 0.4rem;
-  }
-
-  &__label {
-    color: var(--theme-accent);
-    font-size: $fs-micro;
-    font-weight: $fw-semibold;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    gap: 0.6rem;
+    padding: 6rem 1.75rem 1.75rem;
+    background: linear-gradient(transparent, rgba($bg-dark, 0.88) 35%, $bg-dark);
   }
 
   // Doubled class beats the global `.main-theme-wrapper h2` accent colour.
   &__title#{&}__title {
-    margin: 0.3rem 0 0;
-    font-size: $fs-h4;
+    margin: 0;
+    font-size: $fs-h2;
     font-weight: $fw-bold;
-    color: var(--theme-text);
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  &--featured &__title#{&}__title {
+    font-size: $fs-h1;
   }
 
   &__summary {
-    margin-top: 0.45rem;
-    color: var(--theme-text-secondary);
-    font-size: $fs-sm;
-    line-height: 1.6;
+    color: $text-dim;
+    font-size: $fs-lead;
+    line-height: 1.5;
   }
 
   &__tech {
     list-style: none;
-    margin: 0.8rem 0 0;
+    margin: 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 0.5rem;
 
     li {
-      font-family: $font-family-mono;
       font-size: $fs-micro;
-      color: var(--theme-text-secondary);
-      border: 1px solid var(--theme-card-border);
-      border-radius: $border-radius-sm;
-      padding: 0.12rem 0.45rem;
+      color: $text-primary;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
     }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  &__open {
+    @include btn-primary;
   }
 
   &__note {
-    margin: 0.8rem 0 1rem;
-    color: var(--theme-text-muted);
+    color: $text-secondary;
     font-size: $fs-micro;
-    line-height: 1.5;
   }
 
-  // Pushes the button to the bottom so all three cards line up.
-  &__open {
-    @include btn-primary;
-    margin-top: auto;
-    line-height: inherit; // <button> and <a> render at the same height
-  }
-}
-
-// ─── CSS-drawn canvas mock ────────────────────────
-.canvas-art {
-  display: flex;
-  height: 100%;
-
-  &__toolbar {
-    width: 40px;
-    border-right: 1px solid $border-color;
-    background: $bg-secondary;
-    position: relative;
-
-    &::before,
-    &::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      border-radius: $border-radius-sm;
-      background: $border-color;
+  @media (prefers-reduced-motion: reduce) {
+    &__image {
+      transition: none;
     }
 
-    &::before {
-      top: 12px;
-      width: 18px;
-      height: 18px;
-      border: 1px solid $accent-dark;
-      background: $accent-subtle;
-    }
-
-    &::after {
-      bottom: 12px;
-      width: 16px;
-      height: 4px;
-    }
-  }
-
-  &__stage {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 40%, rgba(0, 240, 255, 0.06), transparent 60%),
-      $bg-dark;
-  }
-
-  &__shape {
-    position: absolute;
-
-    &--circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid rgba(0, 240, 255, 0.6);
-      top: 22%;
-      left: 20%;
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
-    }
-
-    &--square {
-      width: 38px;
-      height: 38px;
-      border-radius: $border-radius-sm;
-      border: 2px solid rgba(168, 85, 247, 0.65);
-      top: 28%;
-      right: 22%;
-      box-shadow: 0 0 24px rgba(168, 85, 247, 0.25);
-    }
-
-    &--line {
-      height: 2px;
-      width: 45%;
-      background: linear-gradient(90deg, $accent-main, #a855f7);
-      bottom: 22%;
-      left: 18%;
-      transform: rotate(-12deg);
-      border-radius: 2px;
-      opacity: 0.8;
-    }
-  }
-
-  &__panel {
-    width: 64px;
-    border-left: 1px solid $border-color;
-    background: $bg-secondary;
-    position: relative;
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 40px;
-      height: 8px;
-      border-radius: $border-radius-sm;
-      background: $bg-tag;
-      border: 1px solid $border-color;
+    &:hover &__image {
+      transform: none;
     }
   }
 }
@@ -305,6 +176,16 @@
     padding: 10px 14px;
     background: $bg-secondary;
     border-bottom: 1px solid $border-color;
+  }
+
+  &__window-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+
+    &--red { background: #ff5f57; }
+    &--yellow { background: #febc2e; }
+    &--green { background: #28c840; }
   }
 
   &__title {

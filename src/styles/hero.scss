@@ -44,8 +44,7 @@
     @include content-wrapper;
     z-index: 2;
     position: relative;
-    width: 100%;
-    padding: 6rem 1.5rem;
+    padding: 6rem 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: 3rem;
@@ -63,6 +62,11 @@
 
   &__slider {
     min-width: 0;
+
+    // Side cards must not spill over the title when the two sit side by side.
+    @media (min-width: #{$desktop + 1px}) {
+      mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    }
   }
 
   &__text {
@@ -125,23 +129,6 @@
     flex-wrap: wrap;
     margin-top: 1.5rem;
     justify-content: flex-start;
-  }
-}
-
-.intro {
-  @include content-wrapper;
-  padding: 1rem 1.5rem 3rem;
-
-  &__text {
-    max-width: 760px;
-    margin: 0 auto;
-    font-size: $fs-lead;
-    line-height: 1.7;
-    color: $text-secondary;
-
-    p + p {
-      margin-top: 1rem;
-    }
   }
 }
 

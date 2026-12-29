@@ -66,11 +66,6 @@ export default function GridCard({ item }: { item: FeaturedItem }) {
           )}
         </h4>
         <p>{item.result}</p>
-        <ul className="grid-card__tags">
-          {item.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
         {links && (
           <div className="grid-card__links">
             {links.live && (

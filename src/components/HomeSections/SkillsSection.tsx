@@ -10,7 +10,7 @@ export function SkillsSection() {
           {TECH_ICONS.map(({ name, Icon }) => (
             <li key={name} className="tech-item">
               <span className="tech-item__icon" aria-hidden="true">
-                <Icon size={20} />
+                <Icon size={32} />
               </span>
               <span>{name}</span>
             </li>

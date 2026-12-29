@@ -23,19 +23,6 @@ html {
   @include section-title-style;
 }
 
-/* ── buttons ── */
-.btn {
-  @include btn-base;
-
-  &--primary {
-    @include btn-primary;
-  }
-
-  &--ghost {
-    @include btn-ghost;
-  }
-}
-
 /* Lighter full-width band with diagonal top/bottom edges */
 .slanted-band {
   @include slanted-section(both);

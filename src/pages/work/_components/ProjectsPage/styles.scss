@@ -3,8 +3,7 @@
 
 .projects-hero {
   position: relative;
-  height: 60vh;
-  min-height: 380px;
+  min-height: 85vh;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -43,10 +42,16 @@
     position: relative;
     z-index: 2;
     @include content-wrapper;
-    padding: 3rem 4rem 5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 3rem;
+    align-items: center;
+    padding: 3rem 0 6rem;
 
     @media (max-width: $tablet) {
-      padding: 2rem 1.5rem 4rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      padding: 2rem 0 4rem;
     }
   }
 
@@ -75,6 +80,68 @@
   }
 }
 
+.system-diagram {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+
+  &__node {
+    rect {
+      fill: var(--theme-bg-secondary);
+      stroke: var(--theme-border);
+      stroke-width: 1.5;
+    }
+
+    &--client rect { stroke: var(--theme-accent); }
+    &--api rect { stroke: var(--theme-secondary); }
+  }
+
+  text {
+    font-family: $font-family-sans;
+    text-anchor: middle;
+  }
+
+  &__title {
+    fill: var(--theme-text);
+    font-size: $fs-body;
+    font-weight: $fw-semibold;
+  }
+
+  &__detail {
+    fill: var(--theme-text-secondary);
+    font-size: $fs-micro;
+  }
+
+  // Outranks the centred `text` rule: these sit beside their arrow.
+  & &__link-label {
+    fill: var(--theme-text-secondary);
+    font-size: $fs-micro;
+    text-anchor: start;
+  }
+
+  // The dashes drift in the direction of each arrow.
+  &__link {
+    fill: none;
+    stroke: var(--theme-accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+    animation: system-flow 1.2s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &__head {
+    fill: var(--theme-accent);
+  }
+}
+
+@keyframes system-flow {
+  to { stroke-dashoffset: -11; }
+}
+
 @keyframes projects-dot-drift {
   0% { background-position: 0 0; }
   100% { background-position: 24px 24px; }
@@ -83,9 +150,7 @@
 .page-projects {
   @include section-padding;
   position: relative;
-  max-width: 1400px;
   width: 100%;
-  margin: 0 auto;
 
   &__head {
     margin-bottom: 1.5rem;
@@ -102,5 +167,10 @@
   &__list {
     display: flex;
     flex-direction: column;
+    gap: 4.5rem;
+
+    @media (max-width: $tablet) {
+      gap: 3rem;
+    }
   }
 }

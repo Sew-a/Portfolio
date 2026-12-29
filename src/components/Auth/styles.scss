@@ -239,9 +239,25 @@
   position: relative;
 
   &__signin {
-    @include btn-ghost;
+    // A header control, so it keeps the quiet style instead of the gradient pills.
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 5px 12px;
+    background: transparent;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-md;
+    color: $accent-main;
     font-size: $fs-micro;
+    font-weight: $fw-semibold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:hover {
+      background: $accent-subtle;
+      border-color: $border-accent;
+    }
   }
 
   &__trigger {

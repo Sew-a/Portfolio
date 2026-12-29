@@ -17,48 +17,43 @@ export const FEDERATION_OPTIONS = {
 };
 
 export const DEMOS_HEADER = {
-  label: "// Live demos",
   title: "Demos",
-  lead: "Three projects you can try right now, in the browser.",
+  lead: "Try them right here in the browser.",
 };
 
 export const GAME_DEMO = {
-  label: "Game",
   title: "The Trip",
-  summary:
-    "A top-down neon action game I built solo: custom TypeScript engine on Canvas 2D, Blender characters and a soundtrack synthesized live in the browser.",
-  note: "Demo of an upcoming Unity game. Keyboard and mouse; mature themes.",
-  tech: ["TypeScript", "Canvas 2D", "Web Audio", "Blender"],
+  summary: "Top-down neon action game.",
+  note: "Keyboard and mouse. Mature themes.",
+  tech: ["TypeScript", "Canvas 2D", "Blender"],
   openLabel: "Play The Trip",
-  barTitle: "the-trip.game",
   image:
     "https://res.cloudinary.com/dlggumsot/image/upload/v1794400870/Screenshot_2026-11-11_163622_sm9ste.webp",
   imageAlt: "The Trip: neon top-down view of the house party with the player and the crew",
 };
 
 export const CHAT_DEMO = {
-  label: "Full-stack",
   title: "Group Chat",
-  summary:
-    "Real-time group chat with a React client and a NestJS backend. Create a group, share the invite code, and messages arrive instantly over Socket.io.",
-  note: "Sign up to start a conversation.",
-  tech: ["React", "NestJS", "Socket.io", "PostgreSQL"],
+  summary: "Real-time rooms with invite codes.",
+  note: "Sign up to start.",
+  tech: ["React", "NestJS", "Socket.io"],
   openLabel: "Open Chat",
-  barTitle: "chat.app",
   image:
     "https://res.cloudinary.com/dlggumsot/image/upload/v1791109631/Screenshot_2026-10-04_141901_kuedn4.webp",
   imageAlt: "Group chat room with messages and an invite code",
+  /** The screenshot's content sits on the right. */
+  alignRight: true,
 };
 
 export const CANVAS_DEMO = {
-  label: "Micro-frontend",
   title: "Canvas Miniapp",
-  summary:
-    "Draw shapes and text on an infinite Konva.js canvas, shipped as a separate app and loaded into this site at runtime with Module Federation.",
+  summary: "Infinite whiteboard, loaded at runtime.",
   note: "Work in progress.",
-  tech: ["React", "Konva.js", "Module Federation", "Vite"],
+  tech: ["React", "Konva.js", "Module Federation"],
   openLabel: "Open Canvas",
-  barTitle: "canvas.miniapp",
+  image:
+    "https://res.cloudinary.com/dlggumsot/image/upload/v1791109632/Screenshot_2026-10-04_142652_z1ocpl.webp",
+  imageAlt: "Whiteboard with shapes, text and a sticky note",
 };
 
 export const CANVAS_MINIAPP = {
@@ -69,6 +64,6 @@ export const CANVAS_MINIAPP = {
 };
 
 export const DEMOS_SEO = {
-  title: "Demos — Sevak Avetisyan, Senior Frontend & Full-Stack Engineer",
+  title: "Demos — Sevak Avetisyan, Senior Software Engineer",
   description: "Live demos: a Konva whiteboard micro-frontend loaded at runtime via Module Federation, a real-time group chat, and The Trip, a browser action game.",
 };

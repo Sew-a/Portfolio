@@ -28,28 +28,7 @@
       "PowerShell(npm ls *)",
       "PowerShell(npm outdated)"
     ],
-    "ask": [
-      "Bash(npm install *)",
-      "Bash(npm i *)",
-      "Bash(npm add *)",
-      "Bash(npm uninstall *)",
-      "Bash(npm update *)",
-      "Bash(npx *)",
-      "Bash(pnpm *)",
-      "Bash(yarn *)",
-      "Bash(git *)",
-      "Bash(gh *)",
-      "PowerShell(npm install *)",
-      "PowerShell(npm i *)",
-      "PowerShell(npm add *)",
-      "PowerShell(npm uninstall *)",
-      "PowerShell(npm update *)",
-      "PowerShell(npx *)",
-      "PowerShell(pnpm *)",
-      "PowerShell(yarn *)",
-      "PowerShell(git *)",
-      "PowerShell(gh *)"
-    ],
+    "ask": [],
     "deny": []
   }
 }

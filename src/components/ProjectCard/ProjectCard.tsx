@@ -1,103 +1,75 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Code2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Image from "@/src/components/Image";
 import { paths } from "@/src/routes/mainRoutes";
-import { getProjectIcon } from "@/src/constants/projectIcons";
 import type { Project } from "@/src/data/portfolioData";
 import LiveLink from "./LiveLink";
-import { liveLabel } from "./liveLabel";
 import "./styles.scss";
 
 interface ProjectCardProps {
   project: Project;
   reverse?: boolean;
-  detailed?: boolean;
 }
 
-export default function ProjectCard({
-  project,
-  reverse = false,
-  detailed = false,
-}: ProjectCardProps) {
-  const Icon = getProjectIcon(project.icon);
+export default function ProjectCard({ project, reverse = false }: ProjectCardProps) {
+  const casePath = `${paths.work}/${project.slug}`;
 
   return (
     <motion.article
-      className={`featured-project ${reverse ? "featured-project--reverse" : ""} ${detailed ? "featured-project--detailed" : ""}`}
+      className={`featured-project featured-project--${project.slug} ${reverse ? "featured-project--reverse" : ""}`}
       style={{ "--project-accent": project.accent } as React.CSSProperties}
-      initial={{ opacity: 0, y: 48 }}
+      initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.75, ease: [0.21, 0.47, 0.32, 0.98] }}
+      transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
     >
-      <div className="featured-project__media">
-        <div className="window">
-          <div className="window__bar">
-            <span className="window__dot window__dot--red" />
-            <span className="window__dot window__dot--yellow" />
-            <span className="window__dot window__dot--green" />
-            <span className="window__title">
-              <Code2 size={12} /> {liveLabel(project.links.live)}
-            </span>
-          </div>
-          <div className="window__body">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              width={720}
-              height={450}
-              className="window__shot"
-            />
-            <div className="window__glow" />
-          </div>
-        </div>
-      </div>
+      {/* The title links to the same page, so this copy stays out of the tab order. */}
+      <Link to={casePath} className="featured-project__media" tabIndex={-1} aria-hidden="true">
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          width={720}
+          height={450}
+          className="featured-project__shot"
+        />
+      </Link>
 
       <div className="featured-project__body">
-        <div className="featured-project__icon" aria-hidden="true">
-          <Icon size={26} strokeWidth={1.6} />
-        </div>
-        <span className="featured-project__tagline">{project.tagline}</span>
-        <h3 className="featured-project__title">{project.title}</h3>
+        <h3 className="featured-project__title">
+          <Link to={casePath}>{project.title}</Link>
+        </h3>
+        <p className="featured-project__tagline">{project.tagline}</p>
         <p className="featured-project__summary">{project.summary}</p>
 
         <ul className="featured-project__highlights">
-          {project.highlights.slice(0, detailed ? 5 : 4).map((item) => (
+          {project.highlights.slice(0, 3).map((item) => (
             <li key={item}>
-              <CheckCircle2 size={15} className="featured-project__check" />
+              <CheckCircle2 size={15} className="featured-project__check" aria-hidden="true" />
               {item}
             </li>
           ))}
         </ul>
 
-        <div className="featured-project__tech">
-          {project.techStack.slice(0, detailed ? 12 : 7).map((tech) => (
-            <span key={tech} className="featured-project__chip">
+        <ul className="featured-project__tech">
+          {project.keyTech.map((tech) => (
+            <li key={tech} className="featured-project__chip">
               {tech}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <div className="featured-project__links">
-          <Link
-            to={`${paths.work}/${project.slug}`}
-            className="featured-project__link featured-project__link--primary"
-          >
-            Case study
+          <Link to={casePath} className="featured-project__link featured-project__link--primary">
+            Case study <ArrowRight size={16} aria-hidden="true" />
           </Link>
           {project.links.live && (
             <LiveLink href={project.links.live} className="featured-project__link">
-              Live demo
+              Live demo <ArrowUpRight size={16} aria-hidden="true" />
             </LiveLink>
           )}
-          <a
-            href={project.links.repo}
-            target="_blank"
-            rel="noreferrer"
-            className="featured-project__link"
-          >
-            GitHub
+          <a href={project.links.repo} target="_blank" rel="noreferrer" className="featured-project__link">
+            GitHub <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       </div>

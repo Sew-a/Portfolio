@@ -37,7 +37,7 @@
 }
 
 .follow-link {
-    color: $text-dim;
+    color: var(--theme-accent);
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
@@ -49,9 +49,9 @@
     }
 
     &:hover {
-        color: $accent-main;
+        color: var(--theme-secondary);
         transform: translateY(-4px) scale(1.1);
-        filter: drop-shadow(0 0 8px rgba($accent-main, 0.4));
+        filter: drop-shadow(0 0 8px color-mix(in srgb, var(--theme-secondary) 40%, transparent));
     }
 }
 
@@ -114,14 +114,15 @@
         text-decoration: none;
         color: var(--theme-text);
 
-        &:hover .contact-panel__value {
-            color: var(--theme-accent);
+        &:hover .contact-panel__value,
+        &:hover .contact-panel__icon {
+            color: var(--theme-secondary);
         }
     }
 
     &__icon {
         display: flex;
-        color: var(--theme-text-muted);
+        color: var(--theme-accent);
 
         svg {
             width: 18px;

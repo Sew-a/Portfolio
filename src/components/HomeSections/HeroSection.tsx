@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { HERO_DATA } from "@/src/data/portfolioData";
 import { ActionButton, FadeIn } from "@/src/components/UI";
 import { ACTION_BUTTON_TYPE } from "@/src/components/types";
@@ -18,21 +19,12 @@ export function HeroSection() {
             <RotatingTitle titles={HERO_DATA.titles} />
             <p className="hero__availability">{HERO_DATA.availability}</p>
             <motion.div className="hero__cta" {...HERO_ANIMATIONS.cta}>
-              <ActionButton
-                title="My Experience"
-                link="#experience"
-                buttonType={ACTION_BUTTON_TYPE.PRIMARY}
-              />
-              <ActionButton
-                title="Download CV"
-                link={HERO_DATA.cvFile}
-                buttonType={ACTION_BUTTON_TYPE.GHOST}
-              />
-              <ActionButton
-                title="Demos"
-                link={paths.demos}
-                buttonType={ACTION_BUTTON_TYPE.GHOST}
-              />
+              <ActionButton link="#experience" buttonType={ACTION_BUTTON_TYPE.PRIMARY}>
+                My Experience <ArrowDown size={16} aria-hidden="true" />
+              </ActionButton>
+              <ActionButton link={paths.demos} buttonType={ACTION_BUTTON_TYPE.GHOST}>
+                Demos <ArrowRight size={16} aria-hidden="true" />
+              </ActionButton>
             </motion.div>
           </motion.div>
           <motion.div className="hero__slider" {...HERO_ANIMATIONS.slider}>

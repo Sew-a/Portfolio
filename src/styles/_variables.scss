@@ -25,6 +25,9 @@ $accent-glow-avatar: 0 0 24px rgba(0, 240, 255, 0.15);
 $accent-red: #e8001a;
 $accent-red-dark: #8a0010;
 
+// Button gradient: the two accents, dark enough for white text.
+$btn-gradient: linear-gradient(90deg, #007a8a, #d00072);
+
 $border-color: #2c2c35;
 $border-accent: rgba(0, 240, 255, 0.3);
 
@@ -33,6 +36,8 @@ $border-accent: rgba(0, 240, 255, 0.3);
 // Font families
 $font-family-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 $font-family-display: "Rajdhani", "Inter", sans-serif;
+$font-family-header: "Bricolage Grotesque", "Inter", sans-serif;
+$font-family-logo: "Rubik Glitch", system-ui;
 $font-family-mono: "JetBrains Mono", "Fira Code", monospace;
 
 // Font weights
@@ -81,6 +86,9 @@ $tablet: 768px;
 $desktop: 1024px;
 
 // ─── 5. Layout ───────────────────────────────────
+// One content width for the header, footer and every page.
 $max-width: 1200px;
-// Side padding of page content on phones/tablets. Every page uses this so edges line up.
+// Minimum side space around that column (--page-gutter). The desktop value clears
+// the fixed contact rail on the right.
 $gutter-mobile: 1.5rem;
+$gutter-desktop: 3.5rem;

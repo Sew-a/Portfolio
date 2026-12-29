@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import Parallax from "@/src/components/Parallax";
 import { PROJECTS_HERO, PROJECTS_HERO_ANIMATIONS } from "./constants";
+import SystemDiagram from "./SystemDiagram";
 import "./styles.scss";
 
 export default function ProjectsHero() {
@@ -9,6 +10,7 @@ export default function ProjectsHero() {
       <div className="projects-hero__grid-dots" aria-hidden="true" />
       <div className="projects-hero__glow" aria-hidden="true" />
       <div className="projects-hero__content">
+        <div>
         <motion.span
           className="projects-hero__label"
           {...PROJECTS_HERO_ANIMATIONS.label}
@@ -28,6 +30,10 @@ export default function ProjectsHero() {
         >
           {PROJECTS_HERO.lead}
         </motion.p>
+        </div>
+        <motion.div {...PROJECTS_HERO_ANIMATIONS.lead}>
+          <SystemDiagram />
+        </motion.div>
       </div>
     </section>
   );

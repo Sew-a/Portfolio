@@ -7,7 +7,6 @@ export const paths = {
     theTrip: '/work/the-trip',
     rustyCompanion: '/work/rusty-companion',
     googlePicker: '/work/google-picker',
-    resume: '/resume',
     projects: '/projects',
     demos: '/demos',
     chat: '/chat',
@@ -20,7 +19,6 @@ export const routeNames = [
     { name: 'Main', path: paths.home },
     { name: 'Work', path: paths.work },
     { name: 'Demos', path: paths.demos },
-    { name: 'Résumé', path: paths.resume },
 ]
 
 export const chatGroupPath = (groupId: string) => `${paths.chat}/${encodeURIComponent(groupId)}`;

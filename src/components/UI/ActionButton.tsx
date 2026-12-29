@@ -27,15 +27,9 @@ export default function ActionButton({
   const classes = `action-button action-button--${buttonType} ${className}`;
 
   if (link) {
-    // Files in public/ (the CV PDF) must bypass the router, or the SPA shows its 404 page.
-    const isFile = /.pdf$/i.test(link);
-    if (isFile || /^(#|mailto:|https?:)/.test(link)) {
+    if (/^(#|mailto:|https?:)/.test(link)) {
       return (
-        <a
-          href={link}
-          className={classes}
-          {...(isFile ? { target: "_blank", rel: "noreferrer" } : {})}
-        >
+        <a href={link} className={classes}>
           {content}
         </a>
       );

@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import Image from "@/src/components/Image";
 import { paths } from "@/src/routes/mainRoutes";
 import DemoCard from "@/src/pages/demos/_components/DemoCard/DemoCard";
-import CanvasPreview from "@/src/pages/demos/_components/CanvasPreview/CanvasPreview";
 import CanvasMiniapp from "@/src/pages/demos/_components/CanvasMiniapp/CanvasMiniapp";
 import {
   CANVAS_DEMO,
@@ -40,37 +38,14 @@ export default function DemosExperience() {
       ) : (
         <motion.section key="list" className="demos-page__list" {...FADE}>
           <header className="demos-page__head">
-            <span className="demos-page__label">{DEMOS_HEADER.label}</span>
-            <h1 className="demos-page__title">
-              {DEMOS_HEADER.title}
-              <span className="demos-page__dot">.</span>
-            </h1>
+            <h1 className="demos-page__title">{DEMOS_HEADER.title}</h1>
             <p className="demos-page__lead">{DEMOS_HEADER.lead}</p>
           </header>
 
           <div className="demos-page__grid">
-            <DemoCard
-              {...GAME_DEMO}
-              index={0}
-              to={paths.game}
-              preview={
-                <Image src={GAME_DEMO.image} alt={GAME_DEMO.imageAlt} width={720} />
-              }
-            />
-            <DemoCard
-              {...CHAT_DEMO}
-              index={1}
-              to={paths.chat}
-              preview={
-                <Image src={CHAT_DEMO.image} alt={CHAT_DEMO.imageAlt} width={720} />
-              }
-            />
-            <DemoCard
-              {...CANVAS_DEMO}
-              index={2}
-              onOpen={() => setMiniappOpen(true)}
-              preview={<CanvasPreview />}
-            />
+            <DemoCard {...CHAT_DEMO} index={0} to={paths.chat} featured />
+            <DemoCard {...CANVAS_DEMO} index={1} onOpen={() => setMiniappOpen(true)} />
+            <DemoCard {...GAME_DEMO} index={2} to={paths.game} />
           </div>
         </motion.section>
       )}
